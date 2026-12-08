@@ -1037,7 +1037,7 @@
           </div>
         </div>
         <div class="flash-mockups" id="flash-mockups"></div>
-        <a id="flash-cta" href="https://wa.me/5531920022832" target="_blank" rel="noopener noreferrer" class="flash-cta">
+        <a id="flash-cta" href="https://ig.me/m/we.ro___" target="_blank" rel="noopener noreferrer" class="flash-cta">
           Reservar este flash
         </a>
       </div>
@@ -1136,8 +1136,7 @@
       });
       const cta = document.getElementById("flash-cta");
       if (data.disponivel) {
-        const msg = encodeURIComponent(`Olá! Tenho interesse no flash "${data.nome}" (${data.tamanho}).`);
-        cta.href = `https://wa.me/5531920022832?text=${msg}`;
+        cta.href = "https://ig.me/m/we.ro___";
         cta.className = "flash-cta";
         cta.textContent = "Reservar este flash";
       } else {
@@ -1237,14 +1236,10 @@
     let currentIndex = 0;
 
     function updateReserveLink() {
-      const num = imagensOrdenadas[currentIndex];
-      const imageUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/images/desenho${num}.jpg`;
-      const isPt = getCurrentLanguage() === "pt";
-      const msg = isPt
-        ? `Olá, tenho interesse em agendar uma tatuagem. Segue o desenho: ${imageUrl}`
-        : `Hi, I'm interested in booking a tattoo. Here's the design: ${imageUrl}`;
+      // Instagram não aceita mensagem pré-preenchida como o WhatsApp:
+      // abre a DM no app e o cliente diz qual desenho quer.
       document.getElementById("lightbox-reserve-btn").href =
-        `https://wa.me/5531920022832?text=${encodeURIComponent(msg)}`;
+        "https://ig.me/m/we.ro___";
     }
 
     function openLightbox(num) {
