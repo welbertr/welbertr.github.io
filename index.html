@@ -141,6 +141,8 @@
     
     .gallery img {
       width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
       border-radius: 8px;
       cursor: pointer;
       transition: transform 0.2s;
@@ -1185,28 +1187,40 @@
             }
             observer.unobserve(img);
           });
-        }, { rootMargin: '200px 0px', threshold: 0 })
+        }, { rootMargin: '400px 0px', threshold: 0 })
       : null;
 
-    imagensOrdenadas.forEach(num => {
+    imagensOrdenadas.forEach((num, idx) => {
       const isFlash = flashData.hasOwnProperty(num);
       const wrapper = document.createElement('div');
       wrapper.className = 'gallery-item';
       const img = document.createElement('img');
-      const src = `images/desenho${num}.jpg`;
+      const src = `images/thumbs/desenho${num}.jpg`;
+      const fullSrc = `images/desenho${num}.jpg`;
       img.alt = isFlash ? (flashData[num].nome || `Flash ${num}`) : `Desenho ${num}`;
-      if (lazyImageObserver) {
+      img.width = 600;
+      img.height = 801;
+      img.decoding = 'async';
+      img.onerror = function() {
+        // Thumb failed (e.g. not uploaded yet): fall back to the full image once.
+        if (this.dataset.fallbackDone) { this.style.display = 'none'; return; }
+        this.dataset.fallbackDone = '1';
+        this.onerror = null;
+        this.src = fullSrc;
+        this.addEventListener('error', () => { this.style.display = 'none'; }, { once: true });
+      };
+      if (idx < 4) {
+        // First screen: load right away, high priority.
+        img.src = src;
+        img.setAttribute('fetchpriority', 'high');
+        img.addEventListener('load', () => img.classList.add('lazy-loaded'), { once: true });
+      } else if (lazyImageObserver) {
         img.setAttribute('data-src', src);
         img.setAttribute('loading', 'lazy');
       } else {
         img.src = src;
         img.classList.add('lazy-loaded');
       }
-      img.onerror = function() {
-        this.onerror = null;
-        this.src = 'images/placeholder.jpg';
-        this.addEventListener('error', () => { this.style.display = 'none'; }, { once: true });
-      };
       img.onclick = () => isFlash ? openFlash(num) : openLightbox(num);
       wrapper.appendChild(img);
       if (isFlash) {
