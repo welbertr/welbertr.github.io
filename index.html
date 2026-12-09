@@ -101,6 +101,19 @@
           </div>
         </div>
         <div class="accordion-section">
+          <h2 id="btn-agenda" role="button" aria-expanded="false" aria-controls="agenda" onclick="toggleAccordion('agenda', 'btn-agenda')" data-i18n="info.agenda">Agenda</h2>
+          <div id="agenda" class="accordion-content" role="region" aria-labelledby="btn-agenda">
+            <ul class="agenda-list">
+              <li><strong>Belo Horizonte</strong> — <span data-i18n="info.agendaDateBH">01 a 16/12</span></li>
+              <li><strong>Rio de Janeiro</strong> — <span data-i18n="info.agendaDateRJ">05 a 10/01</span></li>
+              <li><strong>Brasília</strong> — <span data-i18n="info.agendaDateBSB">12 a 15/01</span></li>
+              <li><strong>Porto Alegre</strong> — <span data-i18n="info.agendaDatePOA">05 a 08/02</span></li>
+              <li><strong>São Paulo</strong> — <span data-i18n="info.agendaDateSP">11 a 14/02</span></li>
+            </ul>
+            <p><span data-i18n="info.waitlistText">Não está na minha cidade? Entra na lista e te aviso quando tiver datas na sua região.</span> <a href="#" class="waitlist-link" data-action="open-waitlist" data-i18n="info.waitlistLink">Entrar na lista</a></p>
+          </div>
+        </div>
+        <div class="accordion-section">
           <button class="sobre-teaser" onclick="openSobre()" data-i18n-aria-label="info.aboutAria" aria-label="Ler sobre o trabalho">
             <span class="sobre-teaser-label" data-i18n="info.aboutLabel">Sobre o Trabalho</span>
             <span class="sobre-teaser-quote" data-i18n="info.aboutQuote">Não procuro representar a natureza.<br>Me aproximo de seus elementos porque carregam algo que reconheço, mesmo sem conseguir definir completamente.</span>

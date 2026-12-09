@@ -392,6 +392,10 @@
     
     .waitlist-link { color: #007BFF; text-decoration: none; font-weight: 500; }
     .waitlist-link:hover { text-decoration: underline; }
+
+    .agenda-list { list-style: none; padding-left: 0; }
+    .agenda-list li { text-align: left; }
+    .agenda-list li strong { font-weight: 500; }
     
     #waitlist-section {
       margin: 40px 0; padding: 20px;
