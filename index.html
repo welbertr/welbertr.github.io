@@ -158,17 +158,17 @@
           <fieldset>
             <legend>Como prefere conversar?</legend>
             <div class="radio-inline">
-              <input type="radio" id="contato-ig" name="fi-text-preferencia-contato" value="Instagram">
+              <input type="radio" id="contato-ig" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone('pt')">
               <label for="contato-ig">Instagram</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="contato-wa" name="fi-text-preferencia-contato" value="WhatsApp">
+              <input type="radio" id="contato-wa" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone('pt')">
               <label for="contato-wa">WhatsApp</label>
             </div>
           </fieldset>
-          <div id="phone-field-pt">
-            <label for="telefone">Telefone com DDD *</label>
-            <input type="tel" id="telefone" name="fi-text-telefone" inputmode="tel" autocomplete="tel" required>
+          <div id="phone-field-pt" class="hidden">
+            <label for="telefone">Telefone com DDD</label>
+            <input type="tel" id="telefone" name="fi-text-telefone">
           </div>
           <label for="mensagem">Mensagem</label>
           <textarea id="mensagem" name="fi-text-mensagem" rows="8"></textarea>
@@ -218,17 +218,17 @@
           <fieldset>
             <legend>Best way to reach you?</legend>
             <div class="radio-inline">
-              <input type="radio" id="contact-ig-en" name="fi-text-preferencia-contato" value="Instagram">
+              <input type="radio" id="contact-ig-en" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone('en')">
               <label for="contact-ig-en">Instagram</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="contact-wa-en" name="fi-text-preferencia-contato" value="WhatsApp">
+              <input type="radio" id="contact-wa-en" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone('en')">
               <label for="contact-wa-en">WhatsApp</label>
             </div>
           </fieldset>
-          <div id="phone-field-en">
-            <label for="phone">Phone with area code *</label>
-            <input type="tel" id="phone" name="fi-text-telefone" inputmode="tel" autocomplete="tel" required>
+          <div id="phone-field-en" class="hidden">
+            <label for="phone">Phone with area code</label>
+            <input type="tel" id="phone" name="fi-text-telefone">
           </div>
           <label for="message">Message</label>
           <textarea id="message" name="fi-text-mensagem" rows="8"></textarea>

@@ -372,6 +372,15 @@
       );
     }
 
+    function togglePhone(lang) {
+      const fieldId = lang === 'pt' ? 'phone-field-pt' : 'phone-field-en';
+      const waId    = lang === 'pt' ? 'contato-wa'     : 'contact-wa-en';
+      const phoneInput = document.querySelector(`#${fieldId} input`);
+      const isWA = document.getElementById(waId).checked;
+      document.getElementById(fieldId).classList.toggle('hidden', !isWA);
+      phoneInput.required = isWA;
+    }
+
     function loadState() {
       const lang    = getCurrentLanguage();
       const section = state.section === "landing" ? "gallery" : state.section;
