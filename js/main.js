@@ -8,6 +8,11 @@
     function getCurrentLanguage() { return state.language; }
     function saveSection(s)       { state.section = s; sessionStorage.setItem("section", s); }
 
+    // WhatsApp number, single source of truth: the contact link in index.html.
+    // updateReserveLink builds its wa.me URL from here, so the number
+    // is written in one place only.
+    const WHATSAPP_NUMBER = (document.querySelector('#contact-section a.whatsapp')?.href || '').replace('https://wa.me/', '');
+
     function handleBack() {
       if (state.history.length > 0) {
         const prev = state.history.pop();
@@ -182,7 +187,7 @@
         ? `Olá, tenho interesse em agendar uma tatuagem. Segue o desenho: ${imageUrl}`
         : `Hi, I'm interested in booking a tattoo. Here's the design: ${imageUrl}`;
       document.getElementById("lightbox-reserve-btn").href =
-        `https://wa.me/5531920022832?text=${encodeURIComponent(msg)}`;
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
     function openLightbox(num) {
