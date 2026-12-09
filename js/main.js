@@ -408,6 +408,7 @@
       if (!form) return;
       const data = {};
       form.querySelectorAll("input, textarea, select").forEach(input => {
+        if (input.name === "website") return; // honeypot: never saved in the draft
         if (input.type === "radio") { if (input.checked) data[input.name] = input.value; }
         else data[input.id] = input.value;
       });
@@ -419,6 +420,7 @@
       if (!form) return;
       const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
       form.querySelectorAll("input, textarea, select").forEach(input => {
+        if (input.name === "website") return; // honeypot: never restored from the draft
         if (input.type === "radio") { if (data[input.name] === input.value) input.checked = true; }
         else if (data[input.id]) input.value = data[input.id];
       });
@@ -441,12 +443,31 @@
       const form = document.getElementById(formId);
       const responseContainer = document.getElementById(responseId);
       if (!form || !responseContainer) return;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton ? submitButton.textContent : '';
+      let isSubmitting = false;
       form.addEventListener('submit', function(event) {
         event.preventDefault();
-        responseContainer.innerHTML = '<p style="color: #555;">Enviando...</p>';
+        if (isSubmitting) return;
+        // Honeypot anti-spam: bots fill the hidden "website" field.
+        // Send nothing; fake success so the bot cannot tell it was blocked.
+        const honeypot = form.querySelector('[name="website"]');
+        if (honeypot && honeypot.value) {
+          responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${messages.success}</p>`;
+          form.reset();
+          localStorage.removeItem(formId === 'form-pt' ? 'formDataPT' : 'formDataEN');
+          return;
+        }
+        isSubmitting = true;
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = messages.sending;
+        }
+        responseContainer.innerHTML = `<p style="color: #555;">${messages.sending}</p>`;
         const data = {};
         form.querySelectorAll("input, textarea, select").forEach(input => {
           if (input.type === "file") return;
+          if (input.name === "website") return; // honeypot: never sent to EmailJS
           if (input.type === "radio") { if (input.checked) data[input.name] = input.value; }
           else data[input.name] = input.value;
         });
@@ -455,18 +476,27 @@
             responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${messages.success}</p>`;
             form.reset();
             localStorage.removeItem(formId === 'form-pt' ? 'formDataPT' : 'formDataEN');
+            if (submitButton) submitButton.textContent = originalButtonText;
+            // Button stays disabled: the signup already went through.
           })
           .catch(() => {
             responseContainer.innerHTML = `<p style="color: red; font-size: 16px;">&#10007; ${messages.error}</p>`;
+            isSubmitting = false;
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.textContent = originalButtonText;
+            }
           });
       });
     }
     
     handleFormSubmit('form-pt', 'form-response-pt', {
       success: "Inscrição recebida. Entrarei em contato assim que houver datas na sua região.",
-      error:   "Houve um problema ao enviar sua inscrição. Por favor, tente novamente."
+      error:   "Houve um problema ao enviar sua inscrição. Por favor, tente novamente.",
+      sending: "Enviando..."
     });
     handleFormSubmit('form-en', 'form-response-en', {
       success: "You're on the list. I'll reach out as soon as dates are available in your area.",
-      error:   "There was an error submitting your form. Please try again."
+      error:   "There was an error submitting your form. Please try again.",
+      sending: "Sending..."
     });
