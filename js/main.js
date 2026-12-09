@@ -8,6 +8,124 @@
     function getCurrentLanguage() { return state.language; }
     function saveSection(s)       { state.section = s; sessionStorage.setItem("section", s); }
 
+    // i18n dictionary: every PT/EN string in one place. Elements carry
+    // data-i18n (innerHTML), data-i18n-aria-label or data-i18n-alt;
+    // applyLanguage swaps them all. No duplicated PT/EN markup.
+    const I18N = {
+      pt: {
+        "meta.h1": "Welbert Rodrigues — Tatuador em Belo Horizonte",
+        "a11y.skip": "Pular para o conteúdo",
+        "a11y.back": "Voltar",
+        "a11y.toggleGallery": "Alternar entre galeria e informações",
+        "a11y.toggleLang": "Alternar idioma",
+        "a11y.gallery": "Galeria de desenhos",
+        "info.howToBook": "Como Agendar",
+        "info.availability": "Disponibilidade sob consulta.",
+        "info.quote": "Orçamento",
+        "info.quoteText": "Me manda a imagem de referência ou o flash escolhido, o local do corpo e o tamanho aproximado em cm. Com essas informações consigo te passar uma estimativa.",
+        "info.deposit": "Agendamento e sinal",
+        "info.depositText": "Solicito um sinal de R$100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.",
+        "info.sessionDay": "No dia da sessão",
+        "info.tip1": "Faça uma refeição antes de vir",
+        "info.tip2": "Evite álcool na véspera",
+        "info.tip3": "Use roupas que facilitem o acesso à área tatuada",
+        "info.tip4": "Chegue no horário combinado",
+        "info.waitlist": "Lista de espera",
+        "info.waitlistText": "Não está na minha cidade? Entra na lista e te aviso quando tiver datas na sua região.",
+        "info.waitlistLink": "Entrar na lista",
+        "info.aboutLabel": "Sobre o Trabalho",
+        "info.aboutQuote": "Não procuro representar a natureza.<br>Me aproximo de seus elementos porque carregam algo que reconheço, mesmo sem conseguir definir completamente.",
+        "info.aboutCta": "Ler mais →",
+        "info.aboutAria": "Ler sobre o trabalho",
+        "sobre.text": "<p>Não procuro representar a natureza.<br>Me aproximo de seus elementos porque carregam algo que reconheço, mesmo sem conseguir definir completamente.</p><p>Certos padrões se repetem, como se existisse uma arquitetura silenciosa atravessando todas as coisas.</p><p>As flores sempre me pareceram honestas.<br>Existem de maneira frágil, se abrem por inteiro e desaparecem sem resistência. Há algo ao mesmo tempo perturbador e belo nisso.</p><p>Talvez os desenhos surjam dessa sensação,<br>a tentativa de ilustrar o interno das coisas, estados que nos atravessam sem encontrar uma forma estável antes do fim.</p><p>Como uma despedida suave.</p>",
+        "sobre.role": "Tatuador &amp; Ilustrador · desde 2019",
+        "sobre.close": "FECHAR",
+        "sobre.closeAria": "Fechar",
+        "form.title": "Inscrição na Lista de Espera",
+        "form.intro": "Se a sua cidade ainda não está na minha agenda, inscreva-se na lista de espera. Assim que eu confirmar uma data na sua região, entrarei em contato com antecedência para o agendamento.",
+        "form.nome": "Nome *",
+        "form.cidade": "Cidade *",
+        "form.instagram": "Instagram *",
+        "form.email": "E-mail *",
+        "form.tamanho": "Tamanho da tatuagem (cm)",
+        "form.local": "Local do corpo",
+        "form.foto": "Foto de referência",
+        "form.jaTatuou": "Já tatuou comigo anteriormente?",
+        "form.sim": "Sim",
+        "form.nao": "Não",
+        "form.contato": "Como prefere conversar?",
+        "form.telefone": "Telefone com DDD",
+        "form.mensagem": "Mensagem",
+        "form.submit": "Inscrever-se",
+        "form.success": "Inscrição recebida. Entrarei em contato assim que houver datas na sua região.",
+        "form.error": "Houve um problema ao enviar sua inscrição. Por favor, tente novamente.",
+        "form.sending": "Enviando...",
+        "lightbox.reserve": "RESERVAR",
+        "lightbox.availability": "Disponibilidade sob consulta.",
+        "lightbox.dialog": "Visualização ampliada",
+        "lightbox.close": "Fechar",
+        "lightbox.prev": "Imagem anterior",
+        "lightbox.next": "Próxima imagem",
+        "lightbox.imgAlt": "Imagem ampliada"
+      },
+      en: {
+        "meta.h1": "Welbert Rodrigues — Tattoo Artist in Belo Horizonte",
+        "a11y.skip": "Skip to content",
+        "a11y.back": "Go back",
+        "a11y.toggleGallery": "Switch between gallery and info",
+        "a11y.toggleLang": "Switch language",
+        "a11y.gallery": "Gallery of drawings",
+        "info.howToBook": "How to Book",
+        "info.availability": "Availability upon request.",
+        "info.quote": "Getting a Quote",
+        "info.quoteText": "Send over a reference image or the flash you're interested in, along with the placement and approximate size in cm. From there I can put together an estimate for you.",
+        "info.deposit": "Booking & Deposit",
+        "info.depositText": "To lock in your appointment, I ask for a deposit of 20% of the total price, which comes off the final amount. The deposit is non-refundable in the event of a cancellation or no-show.",
+        "info.sessionDay": "Day of Your Session",
+        "info.tip1": "Eat a proper meal before coming in",
+        "info.tip2": "Skip alcohol the night before",
+        "info.tip3": "Wear something that gives easy access to the area being tattooed",
+        "info.tip4": "Show up on time",
+        "info.waitlist": "Waitlist",
+        "info.waitlistText": "Not in my current city? Join the waitlist and I'll get in touch when I have dates near you.",
+        "info.waitlistLink": "Join the list",
+        "info.aboutLabel": "About the Work",
+        "info.aboutQuote": "I do not seek to represent nature.<br>I'm drawn to its elements because they carry something I recognize, even if I can't fully define it.",
+        "info.aboutCta": "Read more →",
+        "info.aboutAria": "Read about the work",
+        "sobre.text": "<p>I'm not trying to represent nature.<br>I'm drawn to its elements because they hold something I recognize — something I can't quite name.</p><p>Certain patterns keep coming back, as if a quiet architecture runs through everything.</p><p>Flowers have always struck me as honest.<br>They exist so briefly, open completely, then disappear without a fight. There's something unsettling and beautiful about that.</p><p>Maybe the drawings come from that feeling —<br>an attempt to picture the inside of things. States that move through us before they ever settle.</p><p>Like a soft goodbye.</p>",
+        "sobre.role": "Tattoo Artist &amp; Illustrator · since 2019",
+        "sobre.close": "CLOSE",
+        "sobre.closeAria": "Close",
+        "form.title": "Join the Waitlist",
+        "form.intro": "If your city isn't on my schedule yet, sign up for the waitlist. Once I confirm a date in your area, I'll reach out in advance to arrange your appointment.",
+        "form.nome": "Name *",
+        "form.cidade": "City *",
+        "form.instagram": "Instagram *",
+        "form.email": "E-mail *",
+        "form.tamanho": "Tattoo size",
+        "form.local": "Body placement",
+        "form.foto": "Reference photo",
+        "form.jaTatuou": "Have you gotten tattooed by me before?",
+        "form.sim": "Yes",
+        "form.nao": "No",
+        "form.contato": "Best way to reach you?",
+        "form.telefone": "Phone with area code",
+        "form.mensagem": "Message",
+        "form.submit": "Submit",
+        "form.success": "You're on the list. I'll reach out as soon as dates are available in your area.",
+        "form.error": "There was an error submitting your form. Please try again.",
+        "form.sending": "Sending...",
+        "lightbox.reserve": "BOOK",
+        "lightbox.availability": "Availability upon request.",
+        "lightbox.dialog": "Enlarged view",
+        "lightbox.close": "Close",
+        "lightbox.prev": "Previous image",
+        "lightbox.next": "Next image",
+        "lightbox.imgAlt": "Enlarged image"
+      }
+    };
+
     // WhatsApp number, single source of truth: the contact link in index.html.
     // updateReserveLink builds its wa.me URL from here, so the number
     // is written in one place only.
@@ -22,19 +140,9 @@
 
     let sobreOpener = null;
 
-    function openSobre(lang) {
+    function openSobre() {
       sobreOpener = document.activeElement;
-      const isPt = (lang || getCurrentLanguage()) === 'pt';
-      document.getElementById('sobre-overlay-text-pt').style.display = isPt ? '' : 'none';
-      document.getElementById('sobre-overlay-text-en').style.display = isPt ? 'none' : '';
-      // inline footer (mobile/tablet)
-      document.getElementById('sobre-footer-role-pt').style.display  = isPt ? '' : 'none';
-      document.getElementById('sobre-footer-role-en').style.display  = isPt ? 'none' : '';
-      // side footer (desktop)
-      document.getElementById('sobre-footer-role-pt-side').style.display = isPt ? '' : 'none';
-      document.getElementById('sobre-footer-role-en-side').style.display = isPt ? 'none' : '';
-      document.getElementById('sobre-close-btn').textContent = isPt ? 'FECHAR' : 'CLOSE';
-      const activeText = document.getElementById(isPt ? 'sobre-overlay-text-pt' : 'sobre-overlay-text-en');
+      const activeText = document.getElementById('sobre-overlay-text');
       activeText.querySelectorAll('p').forEach(p => {
         p.style.animation = 'none';
         p.offsetHeight;
@@ -227,65 +335,51 @@
       });
     });
 
-    const accordionMapping = {
-      "agendar": { pt: "agendar-pt", en: "agendar-en", btnPt: "btn-agendar-pt", btnEn: "btn-agendar-en" }
-    };
-
     function applyLanguage(lang) {
       const isPt = lang === "pt";
-      const currentSection = getCurrentSection();
-      document.getElementById("content-pt").classList.toggle("hidden", !isPt);
-      document.getElementById("content-en").classList.toggle("hidden", isPt);
-      document.getElementById("waitlist-form-pt").classList.toggle("hidden", !isPt);
-      document.getElementById("waitlist-form-en").classList.toggle("hidden", isPt);
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = dict[el.dataset.i18n];
+        if (val !== undefined) el.innerHTML = val;
+      });
+      document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const val = dict[el.dataset.i18nAriaLabel];
+        if (val !== undefined) el.setAttribute('aria-label', val);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const val = dict[el.dataset.i18nAlt];
+        if (val !== undefined) el.setAttribute('alt', val);
+      });
+      document.documentElement.lang = isPt ? "pt-BR" : "en";
       document.getElementById("lang-btn").textContent = isPt ? "EN" : "PT";
-      const reserveBtn = document.getElementById("lightbox-reserve-btn");
-      if (reserveBtn) reserveBtn.textContent = isPt ? "RESERVAR" : "BOOK";
-      const availNote = document.getElementById("lightbox-availability-note");
-      if (availNote) availNote.textContent = isPt ? "Disponibilidade sob consulta." : "Availability upon request.";
-
+      const currentSection = getCurrentSection();
       const galleryToggleBtn = document.getElementById("gallery-toggle-btn");
       galleryToggleBtn.textContent = currentSection === "gallery" ? "INFO" : (isPt ? "DESENHOS" : "DESIGNS");
 
-      Object.keys(accordionMapping).forEach(key => {
-        ["pt", "en"].forEach(l => {
-          const elemId = accordionMapping[key][l];
-          const btnKey = l === "pt" ? "btnPt" : "btnEn";
-          const btnId  = accordionMapping[key][btnKey];
-          const elem = document.getElementById(elemId);
-          const btn  = document.getElementById(btnId);
-          if (elem) { elem.classList.remove("active"); elem.style.maxHeight = "0px"; }
-          if (btn)  btn.setAttribute("aria-expanded", "false");
-        });
-      });
+      // Switching language closes the single accordion, as before.
+      const elem = document.getElementById("agendar");
+      const btn  = document.getElementById("btn-agendar");
+      if (elem) { elem.classList.remove("active"); elem.style.maxHeight = "0px"; }
+      if (btn)  btn.setAttribute("aria-expanded", "false");
     }
 
     function toggleLanguage() {
       const currentLanguage = getCurrentLanguage();
-      const activeAccordions = [];
-      Object.keys(accordionMapping).forEach(key => {
-        const id = currentLanguage === "pt" ? accordionMapping[key].pt : accordionMapping[key].en;
-        if (document.getElementById(id)?.classList.contains("active")) activeAccordions.push(key);
-      });
+      const wasOpen = document.getElementById("agendar")?.classList.contains("active");
       const newLanguage = currentLanguage === "en" ? "pt" : "en";
       state.language = newLanguage;
       localStorage.setItem("language", newLanguage);
-      document.documentElement.lang = newLanguage === "pt" ? "pt-BR" : "en";
       applyLanguage(newLanguage);
-      activeAccordions.forEach(key => {
-        const id    = newLanguage === "pt" ? accordionMapping[key].pt    : accordionMapping[key].en;
-        const btnId = newLanguage === "pt" ? accordionMapping[key].btnPt : accordionMapping[key].btnEn;
-        const elem  = document.getElementById(id);
-        const btn   = document.getElementById(btnId);
+      if (wasOpen) {
+        const elem = document.getElementById("agendar");
+        const btn  = document.getElementById("btn-agendar");
         if (elem && btn) {
           elem.classList.add("active");
           elem.style.maxHeight = elem.scrollHeight + "px";
           btn.setAttribute("aria-expanded", "true");
         }
-      });
-      const formKey    = newLanguage === "pt" ? "form-pt"    : "form-en";
-      const storageKey = newLanguage === "pt" ? "formDataPT" : "formDataEN";
-      loadFormData(formKey, storageKey);
+      }
+      updateReserveLink(); // reserve message follows the new language
     }
     
     function showSection(section, isBack = false) {
@@ -359,12 +453,10 @@
       );
     }
 
-    function togglePhone(lang) {
-      const fieldId = lang === 'pt' ? 'phone-field-pt' : 'phone-field-en';
-      const waId    = lang === 'pt' ? 'contato-wa'     : 'contact-wa-en';
-      const phoneInput = document.querySelector(`#${fieldId} input`);
-      const isWA = document.getElementById(waId).checked;
-      document.getElementById(fieldId).classList.toggle('hidden', !isWA);
+    function togglePhone() {
+      const phoneInput = document.querySelector('#phone-field input');
+      const isWA = document.getElementById('contato-wa').checked;
+      document.getElementById('phone-field').classList.toggle('hidden', !isWA);
       phoneInput.required = isWA;
     }
 
@@ -373,9 +465,7 @@
       const section = state.section === "landing" ? "gallery" : state.section;
       applyLanguage(lang);
       showSection(section);
-      const formKey    = lang === "pt" ? "form-pt"    : "form-en";
-      const storageKey = lang === "pt" ? "formDataPT" : "formDataEN";
-      loadFormData(formKey, storageKey);
+      loadFormData('form', 'formData');
     }
     
     loadState();
@@ -415,16 +505,10 @@
       });
     }
     
-    const formPT = document.getElementById('form-pt');
-    if (formPT) {
-      formPT.querySelectorAll("input, textarea, select").forEach(input => {
-        input.addEventListener('input', () => saveFormData('form-pt', 'formDataPT'));
-      });
-    }
-    const formEN = document.getElementById('form-en');
-    if (formEN) {
-      formEN.querySelectorAll("input, textarea, select").forEach(input => {
-        input.addEventListener('input', () => saveFormData('form-en', 'formDataEN'));
+    const form = document.getElementById('form');
+    if (form) {
+      form.querySelectorAll("input, textarea, select").forEach(input => {
+        input.addEventListener('input', () => saveFormData('form', 'formData'));
       });
     }
     
@@ -432,31 +516,33 @@
     // multipart/form-data is required so the reference photo uploads.
     const FORMINIT_ENDPOINT = 'https://forminit.com/f/3tkeuvi6yn5';
 
-    function handleFormSubmit(formId, responseId, messages) {
+    function handleFormSubmit(formId, responseId) {
       const form = document.getElementById(formId);
       const responseContainer = document.getElementById(responseId);
       if (!form || !responseContainer) return;
       const submitButton = form.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton ? submitButton.textContent : '';
       let isSubmitting = false;
       form.addEventListener('submit', function(event) {
         event.preventDefault();
         if (isSubmitting) return;
+        // Messages follow the current language, read fresh at submit time.
+        const dict = I18N[getCurrentLanguage()];
+        const submitLabel = dict["form.submit"];
         // Honeypot anti-spam: bots fill the hidden "website" field.
         // Send nothing; fake success so the bot cannot tell it was blocked.
         const honeypot = form.querySelector('[name="website"]');
         if (honeypot && honeypot.value) {
-          responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${messages.success}</p>`;
+          responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${dict["form.success"]}</p>`;
           form.reset();
-          localStorage.removeItem(formId === 'form-pt' ? 'formDataPT' : 'formDataEN');
+          localStorage.removeItem('formData');
           return;
         }
         isSubmitting = true;
         if (submitButton) {
           submitButton.disabled = true;
-          submitButton.textContent = messages.sending;
+          submitButton.textContent = dict["form.sending"];
         }
-        responseContainer.innerHTML = `<p style="color: #555;">${messages.sending}</p>`;
+        responseContainer.innerHTML = `<p style="color: #555;">${dict["form.sending"]}</p>`;
         const formData = new FormData(form);
         formData.delete('website'); // honeypot: never sent to Forminit
         // Drop empty optional fields so blank typed fields (e.g. age) are not sent.
@@ -469,30 +555,21 @@
             if (!response.ok) throw new Error('Forminit error: ' + response.status);
           })
           .then(() => {
-            responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${messages.success}</p>`;
+            responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${dict["form.success"]}</p>`;
             form.reset();
-            localStorage.removeItem(formId === 'form-pt' ? 'formDataPT' : 'formDataEN');
-            if (submitButton) submitButton.textContent = originalButtonText;
+            localStorage.removeItem('formData');
+            if (submitButton) submitButton.textContent = submitLabel;
             // Button stays disabled: the signup already went through.
           })
           .catch(() => {
-            responseContainer.innerHTML = `<p style="color: red; font-size: 16px;">&#10007; ${messages.error}</p>`;
+            responseContainer.innerHTML = `<p style="color: red; font-size: 16px;">&#10007; ${dict["form.error"]}</p>`;
             isSubmitting = false;
             if (submitButton) {
               submitButton.disabled = false;
-              submitButton.textContent = originalButtonText;
+              submitButton.textContent = submitLabel;
             }
           });
       });
     }
-    
-    handleFormSubmit('form-pt', 'form-response-pt', {
-      success: "Inscrição recebida. Entrarei em contato assim que houver datas na sua região.",
-      error:   "Houve um problema ao enviar sua inscrição. Por favor, tente novamente.",
-      sending: "Enviando..."
-    });
-    handleFormSubmit('form-en', 'form-response-en', {
-      success: "You're on the list. I'll reach out as soon as dates are available in your area.",
-      error:   "There was an error submitting your form. Please try again.",
-      sending: "Sending..."
-    });
+
+    handleFormSubmit('form', 'form-response');
