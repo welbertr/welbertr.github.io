@@ -15,7 +15,10 @@
       }
     }
 
+    let sobreOpener = null;
+
     function openSobre(lang) {
+      sobreOpener = document.activeElement;
       const isPt = (lang || getCurrentLanguage()) === 'pt';
       document.getElementById('sobre-overlay-text-pt').style.display = isPt ? '' : 'none';
       document.getElementById('sobre-overlay-text-en').style.display = isPt ? 'none' : '';
@@ -34,16 +37,47 @@
       });
       document.getElementById('sobre-overlay').style.display = 'block';
       document.documentElement.style.overflow = 'hidden';
+      const closeBtn = document.getElementById('sobre-close-btn');
+      if (closeBtn) closeBtn.focus();
     }
     function closeSobre() {
-      document.getElementById('sobre-overlay').style.display = 'none';
+      const overlay = document.getElementById('sobre-overlay');
+      const wasOpen = overlay.style.display === 'block';
+      overlay.style.display = 'none';
       document.documentElement.style.overflow = '';
+      if (wasOpen && sobreOpener && document.contains(sobreOpener)) {
+        sobreOpener.focus();
+      }
+      sobreOpener = null;
+    }
+
+    // Focus trap: keep Tab cycling inside an open dialog instead of
+    // letting keyboard focus escape to the page behind it.
+    function trapFocus(container, e) {
+      const focusable = [...container.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
 
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
         closeSobre();
         closeLightbox();
+      }
+      if (e.key === "Tab") {
+        const lightbox = document.getElementById("lightbox");
+        if (lightbox.style.display === "flex") trapFocus(lightbox, e);
+        const sobre = document.getElementById("sobre-overlay");
+        if (sobre.style.display === "block") trapFocus(sobre, e);
       }
       if (document.getElementById("lightbox").style.display === "flex") {
         if (e.key === "ArrowLeft")  changeImage(-1);
