@@ -161,9 +161,13 @@
             <label for="telefone">Telefone com DDD</label>
             <input type="tel" id="telefone" name="telefone">
           </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="website-pt">Website</label>
+            <input type="text" id="website-pt" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit">Inscrever-se</button>
         </form>
-        <div id="form-response-pt" style="margin-top: 20px;"></div>
+        <div id="form-response-pt" style="margin-top: 20px;" aria-live="polite"></div>
       </div>
       
       <div id="waitlist-form-en" class="hidden">
@@ -207,9 +211,13 @@
             <label for="phone">Phone with area code</label>
             <input type="tel" id="phone" name="telefone">
           </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="website-en">Website</label>
+            <input type="text" id="website-en" name="website" tabindex="-1" autocomplete="off">
+          </div>
           <button type="submit">Submit</button>
         </form>
-        <div id="form-response-en" style="margin-top: 20px;"></div>
+        <div id="form-response-en" style="margin-top: 20px;" aria-live="polite"></div>
       </div>
     </section>
     

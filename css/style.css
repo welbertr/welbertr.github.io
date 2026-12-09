@@ -481,6 +481,12 @@
       cursor: pointer; transition: background-color 0.3s ease;
     }
     #waitlist-section button:hover { background-color: #333; }
+    #waitlist-section button:disabled { opacity: 0.6; cursor: default; }
+    /* Honeypot anti-spam: offscreen, never display:none, so bots fill it and humans never see it. */
+    .honeypot {
+      position: absolute; left: -9999px; top: auto;
+      width: 1px; height: 1px; overflow: hidden;
+    }
     #waitlist-section fieldset { border: none; padding: 0; display: block; }
     #waitlist-section fieldset legend { font-weight: 500; margin: 10px 0; display: block; }
     
