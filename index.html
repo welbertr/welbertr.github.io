@@ -1257,8 +1257,8 @@
       const imageUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/images/desenho${num}.jpg`;
       const isPt = getCurrentLanguage() === "pt";
       const msg = isPt
-        ? `Oi! Quero essa tattoo. Quanto fica e quando tem data? Segue o desenho: ${imageUrl}`
-        : `Hi! I want this tattoo. How much is it and when do you have a date? Here's the design: ${imageUrl}`;
+        ? `Olá, tenho interesse em agendar uma tatuagem. Segue o desenho: ${imageUrl}. Quando tem data?`
+        : `Hi, I'm interested in booking a tattoo. Here's the design: ${imageUrl}. When do you have a date?`;
       document.getElementById("lightbox-reserve-btn").href =
         `https://wa.me/5531920022832?text=${encodeURIComponent(msg)}`;
     }
