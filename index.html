@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Pular para o conteúdo</a>
 
   <noscript>
     <p style="text-align:center; padding: 20px; background: #fff3cd; color: #856404; border: 1px solid #ffc107; border-radius: 4px; margin: 0;">
@@ -59,13 +59,13 @@
   <header class="sticky-header" role="banner">
     <div class="sticky-header-inner">
       <div class="sticky-header-top">
-        <button class="top-back" onclick="handleBack()" aria-label="Voltar">←</button>
+        <button class="top-back" onclick="handleBack()" data-i18n-aria-label="a11y.back" aria-label="Voltar">←</button>
         <span class="top-name">WELBERT RODRIGUES</span>
       </div>
       <div class="sticky-header-bottom">
         <div class="top-controls">
-          <button id="gallery-toggle-btn" onclick="toggleGalleryInfo()" aria-label="Alternar entre galeria e informações">INFO</button>
-          <button id="lang-btn" onclick="toggleLanguage()" aria-label="Alternar idioma">EN</button>
+          <button id="gallery-toggle-btn" onclick="toggleGalleryInfo()" data-i18n-aria-label="a11y.toggleGallery" aria-label="Alternar entre galeria e informações">INFO</button>
+          <button id="lang-btn" onclick="toggleLanguage()" data-i18n-aria-label="a11y.toggleLang" aria-label="Alternar idioma">EN</button>
         </div>
       </div>
     </div>
@@ -73,187 +73,97 @@
   </header>
   
   <main id="main-content">
-    <h1 class="visually-hidden">Welbert Rodrigues — Tatuador em Belo Horizonte</h1>
+    <h1 class="visually-hidden" data-i18n="meta.h1">Welbert Rodrigues — Tatuador em Belo Horizonte</h1>
 
     <section id="gallery-section" class="section">
-      <div class="gallery" aria-label="Galeria de desenhos"></div>
+      <div class="gallery" data-i18n-aria-label="a11y.gallery" aria-label="Galeria de desenhos"></div>
     </section>
     
     <section id="info" class="section hidden" aria-label="Informações">
-      <div id="content-pt">
+      <div id="content">
         <div class="accordion-section">
-          <h2 id="btn-agendar-pt" role="button" aria-expanded="false" aria-controls="agendar-pt" onclick="toggleAccordion('agendar-pt', 'btn-agendar-pt')">Como Agendar</h2>
-          <div id="agendar-pt" class="accordion-content" role="region" aria-labelledby="btn-agendar-pt">
-            <p style="margin-top:8px; color:#888;">Disponibilidade sob consulta.</p>
-            <p style="font-weight:500; margin-top:8px; color:#888;">Orçamento</p>
-            <p>Me manda a imagem de referência ou o flash escolhido, o local do corpo e o tamanho aproximado em cm. Com essas informações consigo te passar uma estimativa.</p>
-            <p style="font-weight:500; margin-top:16px; color:#888;">Agendamento e sinal</p>
-            <p>Solicito um sinal de R$100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.</p>
-            <p style="font-weight:500; margin-top:16px; color:#888;">No dia da sessão</p>
+          <h2 id="btn-agendar" role="button" aria-expanded="false" aria-controls="agendar" onclick="toggleAccordion('agendar', 'btn-agendar')" data-i18n="info.howToBook">Como Agendar</h2>
+          <div id="agendar" class="accordion-content" role="region" aria-labelledby="btn-agendar">
+            <p style="margin-top:8px; color:#888;" data-i18n="info.availability">Disponibilidade sob consulta.</p>
+            <p style="font-weight:500; margin-top:8px; color:#888;" data-i18n="info.quote">Orçamento</p>
+            <p data-i18n="info.quoteText">Me manda a imagem de referência ou o flash escolhido, o local do corpo e o tamanho aproximado em cm. Com essas informações consigo te passar uma estimativa.</p>
+            <p style="font-weight:500; margin-top:16px; color:#888;" data-i18n="info.deposit">Agendamento e sinal</p>
+            <p data-i18n="info.depositText">Solicito um sinal de R$100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.</p>
+            <p style="font-weight:500; margin-top:16px; color:#888;" data-i18n="info.sessionDay">No dia da sessão</p>
             <ul>
-              <li>Faça uma refeição antes de vir</li>
-              <li>Evite álcool na véspera</li>
-              <li>Use roupas que facilitem o acesso à área tatuada</li>
-              <li>Chegue no horário combinado</li>
+              <li data-i18n="info.tip1">Faça uma refeição antes de vir</li>
+              <li data-i18n="info.tip2">Evite álcool na véspera</li>
+              <li data-i18n="info.tip3">Use roupas que facilitem o acesso à área tatuada</li>
+              <li data-i18n="info.tip4">Chegue no horário combinado</li>
             </ul>
-            <p style="font-weight:500; margin-top:16px; color:#888;">Lista de espera</p>
-            <p>Não está na minha cidade? Entra na lista e te aviso quando tiver datas na sua região. <a href="#" class="waitlist-link" data-action="open-waitlist">Entrar na lista</a></p>
+            <p style="font-weight:500; margin-top:16px; color:#888;" data-i18n="info.waitlist">Lista de espera</p>
+            <p><span data-i18n="info.waitlistText">Não está na minha cidade? Entra na lista e te aviso quando tiver datas na sua região.</span> <a href="#" class="waitlist-link" data-action="open-waitlist" data-i18n="info.waitlistLink">Entrar na lista</a></p>
           </div>
         </div>
         <div class="accordion-section">
-          <button class="sobre-teaser" onclick="openSobre('pt')" aria-label="Ler sobre o trabalho">
-            <span class="sobre-teaser-label">Sobre o Trabalho</span>
-            <span class="sobre-teaser-quote">Não procuro representar a natureza.<br>Me aproximo de seus elementos porque carregam algo que reconheço, mesmo sem conseguir definir completamente.</span>
-            <span class="sobre-teaser-cta">Ler mais →</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="content-en" class="hidden">
-        <div class="accordion-section">
-          <h2 id="btn-agendar-en" role="button" aria-expanded="false" aria-controls="agendar-en" onclick="toggleAccordion('agendar-en', 'btn-agendar-en')">How to Book</h2>
-          <div id="agendar-en" class="accordion-content" role="region" aria-labelledby="btn-agendar-en">
-            <p style="margin-top:8px; color:#888;">Availability upon request.</p>
-            <p style="font-weight:500; margin-top:8px; color:#888;">Getting a Quote</p>
-            <p>Send over a reference image or the flash you're interested in, along with the placement and approximate size in cm. From there I can put together an estimate for you.</p>
-            <p style="font-weight:500; margin-top:16px; color:#888;">Booking & Deposit</p>
-            <p>To lock in your appointment, I ask for a deposit of 20% of the total price, which comes off the final amount. The deposit is non-refundable in the event of a cancellation or no-show.</p>
-            <p style="font-weight:500; margin-top:16px; color:#888;">Day of Your Session</p>
-            <ul>
-              <li>Eat a proper meal before coming in</li>
-              <li>Skip alcohol the night before</li>
-              <li>Wear something that gives easy access to the area being tattooed</li>
-              <li>Show up on time</li>
-            </ul>
-            <p style="font-weight:500; margin-top:16px; color:#888;">Waitlist</p>
-            <p>Not in my current city? Join the waitlist and I'll get in touch when I have dates near you. <a href="#" class="waitlist-link" data-action="open-waitlist">Join the list</a></p>
-          </div>
-        </div>
-        <div class="accordion-section">
-          <button class="sobre-teaser" onclick="openSobre('en')" aria-label="Read about the work">
-            <span class="sobre-teaser-label">About the Work</span>
-            <span class="sobre-teaser-quote">I do not seek to represent nature.<br>I'm drawn to its elements because they carry something I recognize, even if I can't fully define it.</span>
-            <span class="sobre-teaser-cta">Read more →</span>
+          <button class="sobre-teaser" onclick="openSobre()" data-i18n-aria-label="info.aboutAria" aria-label="Ler sobre o trabalho">
+            <span class="sobre-teaser-label" data-i18n="info.aboutLabel">Sobre o Trabalho</span>
+            <span class="sobre-teaser-quote" data-i18n="info.aboutQuote">Não procuro representar a natureza.<br>Me aproximo de seus elementos porque carregam algo que reconheço, mesmo sem conseguir definir completamente.</span>
+            <span class="sobre-teaser-cta" data-i18n="info.aboutCta">Ler mais →</span>
           </button>
         </div>
       </div>
     </section>
     
     <section id="waitlist-section" class="section hidden">
-      <div id="waitlist-form-pt">
-        <h2>Inscrição na Lista de Espera</h2>
-        <p>
-          Se a sua cidade ainda não está na minha agenda, inscreva-se na lista de espera.
-          Assim que eu confirmar uma data na sua região, entrarei em contato com antecedência para o agendamento.
-        </p>
-        <form id="form-pt">
-          <label for="nome">Nome *</label>
+      <div id="waitlist-form">
+        <h2 data-i18n="form.title">Inscrição na Lista de Espera</h2>
+        <p data-i18n="form.intro">Se a sua cidade ainda não está na minha agenda, inscreva-se na lista de espera. Assim que eu confirmar uma data na sua região, entrarei em contato com antecedência para o agendamento.</p>
+        <form id="form">
+          <label for="nome" data-i18n="form.nome">Nome *</label>
           <input type="text" id="nome" name="fi-text-nome" required>
-          <label for="cidade">Cidade *</label>
+          <label for="cidade" data-i18n="form.cidade">Cidade *</label>
           <input type="text" id="cidade" name="fi-text-cidade" required>
-          <label for="instagram">Instagram *</label>
+          <label for="instagram" data-i18n="form.instagram">Instagram *</label>
           <input type="text" id="instagram" name="fi-text-instagram" required>
-          <label for="email">E-mail *</label>
+          <label for="email" data-i18n="form.email">E-mail *</label>
           <input type="email" id="email" name="fi-sender-email" required>
-          <label for="tamanho">Tamanho da tatuagem (cm)</label>
+          <label for="tamanho" data-i18n="form.tamanho">Tamanho da tatuagem (cm)</label>
           <input type="text" id="tamanho" name="fi-text-tamanho" inputmode="decimal">
-          <label for="local-do-corpo">Local do corpo</label>
+          <label for="local-do-corpo" data-i18n="form.local">Local do corpo</label>
           <input type="text" id="local-do-corpo" name="fi-text-local-do-corpo">
-          <label for="foto">Foto de referência</label>
+          <label for="foto" data-i18n="form.foto">Foto de referência</label>
           <input type="file" id="foto" name="fi-file-foto-referencia" accept="image/*">
           <fieldset>
-            <legend>Já tatuou comigo anteriormente?</legend>
+            <legend data-i18n="form.jaTatuou">Já tatuou comigo anteriormente?</legend>
             <div class="radio-inline">
               <input type="radio" id="sim" name="fi-text-ja-tatuou" value="Sim">
-              <label for="sim">Sim</label>
+              <label for="sim" data-i18n="form.sim">Sim</label>
             </div>
             <div class="radio-inline">
               <input type="radio" id="nao" name="fi-text-ja-tatuou" value="Não">
-              <label for="nao">Não</label>
+              <label for="nao" data-i18n="form.nao">Não</label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Como prefere conversar?</legend>
+            <legend data-i18n="form.contato">Como prefere conversar?</legend>
             <div class="radio-inline">
-              <input type="radio" id="contato-ig" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone('pt')">
+              <input type="radio" id="contato-ig" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone()">
               <label for="contato-ig">Instagram</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="contato-wa" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone('pt')">
+              <input type="radio" id="contato-wa" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone()">
               <label for="contato-wa">WhatsApp</label>
             </div>
           </fieldset>
-          <div id="phone-field-pt" class="hidden">
-            <label for="telefone">Telefone com DDD</label>
+          <div id="phone-field" class="hidden">
+            <label for="telefone" data-i18n="form.telefone">Telefone com DDD</label>
             <input type="tel" id="telefone" name="fi-text-telefone">
           </div>
-          <label for="mensagem">Mensagem</label>
+          <label for="mensagem" data-i18n="form.mensagem">Mensagem</label>
           <textarea id="mensagem" name="fi-text-mensagem" rows="8"></textarea>
           <div class="honeypot" aria-hidden="true">
-            <label for="website-pt">Website</label>
-            <input type="text" id="website-pt" name="website" tabindex="-1" autocomplete="off">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
-          <button type="submit">Inscrever-se</button>
+          <button type="submit" data-i18n="form.submit">Inscrever-se</button>
         </form>
-        <div id="form-response-pt" style="margin-top: 20px;" aria-live="polite"></div>
-      </div>
-      
-      <div id="waitlist-form-en" class="hidden">
-        <h2>Join the Waitlist</h2>
-        <p>
-          If your city isn't on my schedule yet, sign up for the waitlist.
-          Once I confirm a date in your area, I'll reach out in advance to arrange your appointment.
-        </p>
-        <form id="form-en">
-          <label for="name">Name *</label>
-          <input type="text" id="name" name="fi-text-nome" required>
-          <label for="city">City *</label>
-          <input type="text" id="city" name="fi-text-cidade" required>
-          <label for="instagramEn">Instagram *</label>
-          <input type="text" id="instagramEn" name="fi-text-instagram" required>
-          <label for="emailEn">E-mail *</label>
-          <input type="email" id="emailEn" name="fi-sender-email" required>
-          <label for="size">Tattoo size</label>
-          <input type="text" id="size" name="fi-text-tamanho" inputmode="decimal">
-          <label for="body-placement">Body placement</label>
-          <input type="text" id="body-placement" name="fi-text-local-do-corpo">
-          <label for="photo">Reference photo</label>
-          <input type="file" id="photo" name="fi-file-foto-referencia" accept="image/*">
-          <fieldset>
-            <legend>Have you gotten tattooed by me before?</legend>
-            <div class="radio-inline">
-              <input type="radio" id="yes" name="fi-text-ja-tatuou" value="Yes">
-              <label for="yes">Yes</label>
-            </div>
-            <div class="radio-inline">
-              <input type="radio" id="no" name="fi-text-ja-tatuou" value="No">
-              <label for="no">No</label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Best way to reach you?</legend>
-            <div class="radio-inline">
-              <input type="radio" id="contact-ig-en" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone('en')">
-              <label for="contact-ig-en">Instagram</label>
-            </div>
-            <div class="radio-inline">
-              <input type="radio" id="contact-wa-en" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone('en')">
-              <label for="contact-wa-en">WhatsApp</label>
-            </div>
-          </fieldset>
-          <div id="phone-field-en" class="hidden">
-            <label for="phone">Phone with area code</label>
-            <input type="tel" id="phone" name="fi-text-telefone">
-          </div>
-          <label for="message">Message</label>
-          <textarea id="message" name="fi-text-mensagem" rows="8"></textarea>
-          <div class="honeypot" aria-hidden="true">
-            <label for="website-en">Website</label>
-            <input type="text" id="website-en" name="website" tabindex="-1" autocomplete="off">
-          </div>
-          <button type="submit">Submit</button>
-        </form>
-        <div id="form-response-en" style="margin-top: 20px;" aria-live="polite"></div>
+        <div id="form-response" style="margin-top: 20px;" aria-live="polite"></div>
       </div>
     </section>
     
@@ -269,31 +179,22 @@
   
   <!-- Sobre overlay -->
   <div class="sobre-overlay" id="sobre-overlay" role="dialog" aria-modal="true">
-    <button class="sobre-close" onclick="closeSobre()" aria-label="Fechar" id="sobre-close-btn">FECHAR</button>
+    <button class="sobre-close" onclick="closeSobre()" data-i18n="sobre.close" data-i18n-aria-label="sobre.closeAria" aria-label="Fechar" id="sobre-close-btn">FECHAR</button>
     <div class="sobre-overlay-inner">
 
       <!-- Coluna de texto (mobile: única coluna; desktop: esquerda) -->
       <div class="sobre-text-col">
-        <div class="sobre-text" id="sobre-overlay-text-pt">
+        <div class="sobre-text" id="sobre-overlay-text" data-i18n="sobre.text">
           <p>Não procuro representar a natureza.<br>Me aproximo de seus elementos porque carregam algo que reconheço, mesmo sem conseguir definir completamente.</p>
           <p>Certos padrões se repetem, como se existisse uma arquitetura silenciosa atravessando todas as coisas.</p>
           <p>As flores sempre me pareceram honestas.<br>Existem de maneira frágil, se abrem por inteiro e desaparecem sem resistência. Há algo ao mesmo tempo perturbador e belo nisso.</p>
           <p>Talvez os desenhos surjam dessa sensação,<br>a tentativa de ilustrar o interno das coisas, estados que nos atravessam sem encontrar uma forma estável antes do fim.</p>
           <p>Como uma despedida suave.</p>
         </div>
-        <div class="sobre-text" id="sobre-overlay-text-en" style="display:none;">
-          <p>I'm not trying to represent nature.<br>I'm drawn to its elements because they hold something I recognize — something I can't quite name.</p>
-          <p>Certain patterns keep coming back, as if a quiet architecture runs through everything.</p>
-          <p>Flowers have always struck me as honest.<br>They exist so briefly, open completely, then disappear without a fight. There's something unsettling and beautiful about that.</p>
-          <p>Maybe the drawings come from that feeling —<br>an attempt to picture the inside of things. States that move through us before they ever settle.</p>
-          <p>Like a soft goodbye.</p>
-        </div>
-
         <!-- Footer inline: visível em mobile e tablet -->
         <div class="sobre-footer sobre-footer--inline">
           <div class="sobre-name">Welbert Rodrigues</div>
-          <div class="sobre-role" id="sobre-footer-role-pt">Tatuador &amp; Ilustrador · desde 2019</div>
-          <div class="sobre-role" id="sobre-footer-role-en" style="display:none;">Tattoo Artist &amp; Illustrator · since 2019</div>
+          <div class="sobre-role" data-i18n="sobre.role">Tatuador &amp; Ilustrador · desde 2019</div>
           <div class="sobre-location">Belo Horizonte, Brasil</div>
         </div>
       </div>
@@ -302,8 +203,7 @@
       <div class="sobre-footer-col">
         <div class="sobre-footer sobre-footer--side" style="display:none;">
           <div class="sobre-name">Welbert Rodrigues</div>
-          <div class="sobre-role" id="sobre-footer-role-pt-side">Tatuador &amp; Ilustrador · desde 2019</div>
-          <div class="sobre-role" id="sobre-footer-role-en-side" style="display:none;">Tattoo Artist &amp; Illustrator · since 2019</div>
+          <div class="sobre-role" data-i18n="sobre.role">Tatuador &amp; Ilustrador · desde 2019</div>
           <div class="sobre-location">Belo Horizonte, Brasil</div>
         </div>
       </div>
@@ -311,13 +211,13 @@
     </div>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
-    <button class="close-btn" onclick="closeLightbox()" aria-label="Fechar">&times;</button>
-    <button class="prev-btn" onclick="changeImage(-1)" aria-label="Imagem anterior">&lt;</button>
-    <img id="lightbox-img" src="" alt="Imagem ampliada">
-    <a class="lightbox-contact-btn" id="lightbox-reserve-btn" href="#" target="_blank" rel="noopener noreferrer">RESERVAR</a>
-    <span class="lightbox-availability-note" id="lightbox-availability-note">Disponibilidade sob consulta.</span>
-    <button class="next-btn" onclick="changeImage(1)" aria-label="Próxima imagem">&gt;</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
+    <button class="close-btn" onclick="closeLightbox()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
+    <button class="prev-btn" onclick="changeImage(-1)" data-i18n-aria-label="lightbox.prev" aria-label="Imagem anterior">&lt;</button>
+    <img id="lightbox-img" src="" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+    <a class="lightbox-contact-btn" id="lightbox-reserve-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="lightbox.reserve">RESERVAR</a>
+    <span class="lightbox-availability-note" id="lightbox-availability-note" data-i18n="lightbox.availability">Disponibilidade sob consulta.</span>
+    <button class="next-btn" onclick="changeImage(1)" data-i18n-aria-label="lightbox.next" aria-label="Próxima imagem">&gt;</button>
   </div>
 
   <script src="js/main.js"></script>
