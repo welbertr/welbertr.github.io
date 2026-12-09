@@ -483,11 +483,13 @@
     #waitlist-section form { display: grid; grid-gap: 15px; }
     #waitlist-section label { font-weight: 500; margin-bottom: 5px; display: block; }
     #waitlist-section input,
+    #waitlist-section textarea,
     #waitlist-section button,
     #waitlist-section fieldset {
       font-size: inherit; padding: 8px; width: 100%;
       box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;
     }
+    #waitlist-section textarea { resize: vertical; font-family: inherit; min-height: 80px; }
     #waitlist-section button {
       background-color: #000; color: #fff; border: none;
       cursor: pointer; transition: background-color 0.3s ease;
@@ -556,7 +558,7 @@
       header.sticky-header { background-color: #121212; }
       .custom-line { border-bottom: 1px solid #2a2a2a; }
       #waitlist-section { background-color: #1e1e1e; border: 1px solid #444; }
-      #waitlist-section input, #waitlist-section button, #waitlist-section fieldset {
+      #waitlist-section input, #waitlist-section textarea, #waitlist-section button, #waitlist-section fieldset {
         background-color: #121212; color: #e0e0e0; border: 1px solid #444;
       }
       #waitlist-section button { background-color: #000; }
