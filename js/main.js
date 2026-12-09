@@ -135,6 +135,9 @@
       if (state.history.length > 0) {
         const prev = state.history.pop();
         showSection(prev, true);
+      } else {
+        // No history (e.g. page reloaded while on INFO): back goes to the gallery.
+        showSection("gallery", true);
       }
     }
 
@@ -168,7 +171,7 @@
     // letting keyboard focus escape to the page behind it.
     function trapFocus(container, e) {
       const focusable = [...container.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
-        .filter(el => !el.disabled && el.offsetParent !== null);
+        .filter(el => !el.disabled && (el.offsetParent !== null || getComputedStyle(el).position === 'fixed'));
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -325,6 +328,15 @@
     }
     function updateLightboxImage() {
       document.getElementById("lightbox-img").src = `images/desenho${imagensOrdenadas[currentIndex]}.jpg`;
+      // Preload the neighbours so swiping does not wait for a ~300 KB download.
+      const prev = imagensOrdenadas[(currentIndex - 1 + imagensOrdenadas.length) % imagensOrdenadas.length];
+      const next = imagensOrdenadas[(currentIndex + 1) % imagensOrdenadas.length];
+      preloadImage(prev);
+      preloadImage(next);
+    }
+    function preloadImage(num) {
+      const img = new Image();
+      img.src = `images/desenho${num}.jpg`;
     }
     
     document.querySelectorAll('.waitlist-link[data-action="open-waitlist"]').forEach(link => {
@@ -470,6 +482,9 @@
       applyLanguage(lang);
       showSection(section);
       loadFormData('form', 'formData');
+      // Sync the phone field with the restored draft: if WhatsApp was the
+      // saved contact choice, the field must show (and be required) again.
+      togglePhone();
     }
     
     loadState();
