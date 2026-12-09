@@ -489,7 +489,7 @@
       font-size: inherit; padding: 8px; width: 100%;
       box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;
     }
-    #waitlist-section textarea { resize: vertical; font-family: inherit; }
+    #waitlist-section textarea { resize: vertical; font-family: inherit; min-height: 80px; }
     #waitlist-section button {
       background-color: #000; color: #fff; border: none;
       cursor: pointer; transition: background-color 0.3s ease;
