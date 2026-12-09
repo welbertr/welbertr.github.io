@@ -210,6 +210,19 @@
       color: #fff;
     }
 
+    .lightbox-availability-note {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+
     .close-btn, .prev-btn, .next-btn {
       position: absolute;
       background: rgba(0,0,0,0.1);
@@ -815,6 +828,7 @@
         <div class="accordion-section">
           <h2 id="btn-agendar-pt" role="button" aria-expanded="false" aria-controls="agendar-pt" onclick="toggleAccordion('agendar-pt', 'btn-agendar-pt')">Como Agendar</h2>
           <div id="agendar-pt" class="accordion-content" role="region" aria-labelledby="btn-agendar-pt">
+            <p style="margin-top:8px; color:#888;">Disponibilidade sob consulta.</p>
             <p style="font-weight:500; margin-top:8px; color:#888;">Orçamento</p>
             <p>Me manda a imagem de referência ou o flash escolhido, o local do corpo e o tamanho aproximado em cm. Com essas informações consigo te passar uma estimativa.</p>
             <p style="font-weight:500; margin-top:16px; color:#888;">Agendamento e sinal</p>
@@ -843,6 +857,7 @@
         <div class="accordion-section">
           <h2 id="btn-agendar-en" role="button" aria-expanded="false" aria-controls="agendar-en" onclick="toggleAccordion('agendar-en', 'btn-agendar-en')">How to Book</h2>
           <div id="agendar-en" class="accordion-content" role="region" aria-labelledby="btn-agendar-en">
+            <p style="margin-top:8px; color:#888;">Availability upon request.</p>
             <p style="font-weight:500; margin-top:8px; color:#888;">Getting a Quote</p>
             <p>Send over a reference image or the flash you're interested in, along with the placement and approximate size in cm. From there I can put together an estimate for you.</p>
             <p style="font-weight:500; margin-top:16px; color:#888;">Booking & Deposit</p>
@@ -1049,6 +1064,7 @@
     <button class="prev-btn" onclick="changeImage(-1)" aria-label="Imagem anterior">&lt;</button>
     <img id="lightbox-img" src="" alt="Imagem ampliada">
     <a class="lightbox-contact-btn" id="lightbox-reserve-btn" href="#" target="_blank" rel="noopener noreferrer">RESERVAR</a>
+    <span class="lightbox-availability-note" id="lightbox-availability-note">Disponibilidade sob consulta.</span>
     <button class="next-btn" onclick="changeImage(1)" aria-label="Próxima imagem">&gt;</button>
   </div>
 
@@ -1289,6 +1305,8 @@
       document.getElementById("lang-btn").textContent = isPt ? "EN" : "PT";
       const reserveBtn = document.getElementById("lightbox-reserve-btn");
       if (reserveBtn) reserveBtn.textContent = isPt ? "RESERVAR" : "BOOK";
+      const availNote = document.getElementById("lightbox-availability-note");
+      if (availNote) availNote.textContent = isPt ? "Disponibilidade sob consulta." : "Availability upon request.";
 
       const galleryToggleBtn = document.getElementById("gallery-toggle-btn");
       galleryToggleBtn.textContent = currentSection === "gallery" ? "INFO" : (isPt ? "DESENHOS" : "DESIGNS");
