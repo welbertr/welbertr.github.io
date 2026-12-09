@@ -1,5 +1,3 @@
-    const flashData = {};
-
     const state = {
       section:      sessionStorage.getItem("section") || "gallery",
       language:     localStorage.getItem("language")  || "pt",
@@ -45,7 +43,6 @@
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
         closeSobre();
-        closeFlash();
         closeLightbox();
       }
       if (document.getElementById("lightbox").style.display === "flex") {
@@ -58,48 +55,6 @@
       const url = new URL(window.location);
       url.searchParams.delete('fbclid');
       history.replaceState(null, '', url.pathname + url.search);
-    }
-
-    function openFlash(num) {
-      const data = flashData[num];
-      if (!data) { openLightbox(num); return; }
-      document.getElementById("flash-main-img").src = `images/desenho${num}.jpg`;
-      document.getElementById("flash-main-img").alt = data.nome;
-      document.getElementById("flash-title").textContent = data.nome;
-      document.getElementById("flash-size").textContent = data.tamanho;
-      document.getElementById("flash-price").textContent = data.valor;
-      const status = document.getElementById("flash-status");
-      status.textContent = data.disponivel ? "Disponível" : "Reservado";
-      status.className = "flash-status " + (data.disponivel ? "available" : "reserved");
-      const mockupsEl = document.getElementById("flash-mockups");
-      mockupsEl.innerHTML = "";
-      (data.mockups || []).slice(0, 2).forEach(src => {
-        const img = document.createElement("img");
-        img.src = src; img.alt = "Referência";
-        img.onerror = function() { this.remove(); };
-        mockupsEl.appendChild(img);
-      });
-      const cta = document.getElementById("flash-cta");
-      if (data.disponivel) {
-        const msg = encodeURIComponent(`Olá! Tenho interesse no flash "${data.nome}" (${data.tamanho}).`);
-        cta.href = `https://wa.me/5531920022832?text=${msg}`;
-        cta.className = "flash-cta";
-        cta.textContent = "Reservar este flash";
-      } else {
-        cta.removeAttribute("href");
-        cta.className = "flash-cta reserved";
-        cta.textContent = "Reservado";
-      }
-      document.getElementById("flash-modal").style.display = "flex";
-      document.documentElement.style.overflow = "hidden";
-    }
-
-    function closeFlash() {
-      document.getElementById("flash-modal").style.display = "none";
-      document.documentElement.style.overflow = "";
-    }
-    function handleFlashOverlayClick(e) {
-      if (e.target === document.getElementById("flash-modal")) closeFlash();
     }
 
     const imagensValidas = [
@@ -136,13 +91,12 @@
       : null;
 
     imagensOrdenadas.forEach((num, idx) => {
-      const isFlash = flashData.hasOwnProperty(num);
       const wrapper = document.createElement('div');
       wrapper.className = 'gallery-item';
       const img = document.createElement('img');
       const src = `images/thumbs/desenho${num}.jpg`;
       const fullSrc = `images/desenho${num}.jpg`;
-      img.alt = isFlash ? (flashData[num].nome || `Flash ${num}`) : `Desenho ${num}`;
+      img.alt = `Desenho ${num}`;
       img.width = 600;
       img.height = 801;
       img.decoding = 'async';
@@ -166,7 +120,7 @@
         img.src = src;
         img.classList.add('lazy-loaded');
       }
-      img.onclick = () => isFlash ? openFlash(num) : openLightbox(num);
+      img.onclick = () => openLightbox(num);
       // Keyboard access: the image is a button-like control.
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
@@ -174,16 +128,10 @@
       img.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          isFlash ? openFlash(num) : openLightbox(num);
+          openLightbox(num);
         }
       });
       wrapper.appendChild(img);
-      if (isFlash) {
-        const badge = document.createElement('span');
-        badge.className = 'flash-badge';
-        badge.textContent = 'Flash';
-        wrapper.appendChild(badge);
-      }
       galleryFragment.appendChild(wrapper);
       if (lazyImageObserver) lazyImageObserver.observe(img);
     });
