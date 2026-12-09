@@ -409,6 +409,7 @@
       const data = {};
       form.querySelectorAll("input, textarea, select").forEach(input => {
         if (input.name === "website") return; // honeypot: never saved in the draft
+        if (input.type === "file") return; // never save the file in the draft
         if (input.type === "radio") { if (input.checked) data[input.name] = input.value; }
         else data[input.id] = input.value;
       });
@@ -421,6 +422,7 @@
       const data = JSON.parse(localStorage.getItem(storageKey) || "{}");
       form.querySelectorAll("input, textarea, select").forEach(input => {
         if (input.name === "website") return; // honeypot: never restored from the draft
+        if (input.type === "file") return; // files cannot be restored from the draft
         if (input.type === "radio") { if (data[input.name] === input.value) input.checked = true; }
         else if (data[input.id]) input.value = data[input.id];
       });
@@ -439,6 +441,10 @@
       });
     }
     
+    // Waitlist backend: Forminit (Public mode, no API key).
+    // multipart/form-data is required so the reference photo uploads.
+    const FORMINIT_ENDPOINT = 'https://forminit.com/f/3tkeuvi6yn5';
+
     function handleFormSubmit(formId, responseId, messages) {
       const form = document.getElementById(formId);
       const responseContainer = document.getElementById(responseId);
@@ -464,14 +470,17 @@
           submitButton.textContent = messages.sending;
         }
         responseContainer.innerHTML = `<p style="color: #555;">${messages.sending}</p>`;
-        const data = {};
-        form.querySelectorAll("input, textarea, select").forEach(input => {
-          if (input.type === "file") return;
-          if (input.name === "website") return; // honeypot: never sent to EmailJS
-          if (input.type === "radio") { if (input.checked) data[input.name] = input.value; }
-          else data[input.name] = input.value;
+        const formData = new FormData(form);
+        formData.delete('website'); // honeypot: never sent to Forminit
+        // Drop empty optional fields so blank typed fields (e.g. age) are not sent.
+        [...formData.keys()].forEach(key => {
+          const value = formData.get(key);
+          if (typeof value === 'string' && value.trim() === '') formData.delete(key);
         });
-        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, data)
+        fetch(FORMINIT_ENDPOINT, { method: 'POST', body: formData })
+          .then(response => {
+            if (!response.ok) throw new Error('Forminit error: ' + response.status);
+          })
           .then(() => {
             responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${messages.success}</p>`;
             form.reset();

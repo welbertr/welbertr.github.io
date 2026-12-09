@@ -18,14 +18,6 @@
   
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    const EMAILJS_PUBLIC_KEY  = "U1u5vYqm7OjNk8N0T";
-    const EMAILJS_SERVICE_ID  = "we.ro___";
-    const EMAILJS_TEMPLATE_ID = "template_en4517r";
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  </script>
-  
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -128,38 +120,50 @@
         </p>
         <form id="form-pt">
           <label for="nome">Nome *</label>
-          <input type="text" id="nome" name="nome" required>
+          <input type="text" id="nome" name="fi-text-nome" required>
+          <label for="idade">Idade</label>
+          <input type="number" id="idade" name="fi-number-idade" min="1" max="120" inputmode="numeric">
           <label for="cidade">Cidade *</label>
-          <input type="text" id="cidade" name="cidade" required>
-          <label for="instagram">Instagram *</label>
-          <input type="text" id="instagram" name="instagram" required>
+          <input type="text" id="cidade" name="fi-text-cidade" required>
+          <label for="estado">Estado</label>
+          <input type="text" id="estado" name="fi-text-estado">
+          <label for="instagram">Instagram</label>
+          <input type="text" id="instagram" name="fi-text-instagram">
           <label for="email">E-mail *</label>
-          <input type="email" id="email" name="email" required>
+          <input type="email" id="email" name="fi-sender-email" required>
+          <label for="o-que-quer-tatuar">O que quer tatuar *</label>
+          <input type="text" id="o-que-quer-tatuar" name="fi-text-o-que-quer-tatuar" required>
+          <label for="tamanho">Tamanho (cm)</label>
+          <input type="text" id="tamanho" name="fi-text-tamanho" inputmode="decimal">
+          <label for="local-do-corpo">Local do corpo</label>
+          <input type="text" id="local-do-corpo" name="fi-text-local-do-corpo">
+          <label for="foto">Foto de referência</label>
+          <input type="file" id="foto" name="fi-file-foto-referencia" accept="image/*">
           <fieldset>
-            <legend>Já tatuou comigo anteriormente? *</legend>
+            <legend>Já tatuou comigo anteriormente?</legend>
             <div class="radio-inline">
-              <input type="radio" id="sim" name="tatuagem" value="Sim" required>
+              <input type="radio" id="sim" name="fi-text-ja-tatuou" value="Sim">
               <label for="sim">Sim</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="nao" name="tatuagem" value="Não" required>
+              <input type="radio" id="nao" name="fi-text-ja-tatuou" value="Não">
               <label for="nao">Não</label>
             </div>
           </fieldset>
           <fieldset>
             <legend>Como prefere conversar?</legend>
             <div class="radio-inline">
-              <input type="radio" id="contato-ig" name="contato" value="Instagram" onchange="togglePhone('pt')">
+              <input type="radio" id="contato-ig" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone('pt')">
               <label for="contato-ig">Instagram</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="contato-wa" name="contato" value="WhatsApp" onchange="togglePhone('pt')">
+              <input type="radio" id="contato-wa" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone('pt')">
               <label for="contato-wa">WhatsApp</label>
             </div>
           </fieldset>
           <div id="phone-field-pt" class="hidden">
             <label for="telefone">Telefone com DDD</label>
-            <input type="tel" id="telefone" name="telefone">
+            <input type="tel" id="telefone" name="fi-text-telefone">
           </div>
           <div class="honeypot" aria-hidden="true">
             <label for="website-pt">Website</label>
@@ -178,38 +182,50 @@
         </p>
         <form id="form-en">
           <label for="name">Name *</label>
-          <input type="text" id="name" name="nome" required>
+          <input type="text" id="name" name="fi-text-nome" required>
+          <label for="age">Age</label>
+          <input type="number" id="age" name="fi-number-idade" min="1" max="120" inputmode="numeric">
           <label for="city">City *</label>
-          <input type="text" id="city" name="cidade" required>
-          <label for="instagramEn">Instagram *</label>
-          <input type="text" id="instagramEn" name="instagram" required>
+          <input type="text" id="city" name="fi-text-cidade" required>
+          <label for="state">State</label>
+          <input type="text" id="state" name="fi-text-estado">
+          <label for="instagramEn">Instagram</label>
+          <input type="text" id="instagramEn" name="fi-text-instagram">
           <label for="emailEn">E-mail *</label>
-          <input type="email" id="emailEn" name="email" required>
+          <input type="email" id="emailEn" name="fi-sender-email" required>
+          <label for="what-to-tattoo">What do you want to get tattooed? *</label>
+          <input type="text" id="what-to-tattoo" name="fi-text-o-que-quer-tatuar" required>
+          <label for="size">Size (cm)</label>
+          <input type="text" id="size" name="fi-text-tamanho" inputmode="decimal">
+          <label for="body-placement">Body placement</label>
+          <input type="text" id="body-placement" name="fi-text-local-do-corpo">
+          <label for="photo">Reference photo</label>
+          <input type="file" id="photo" name="fi-file-foto-referencia" accept="image/*">
           <fieldset>
-            <legend>Have you gotten tattooed by me before? *</legend>
+            <legend>Have you gotten tattooed by me before?</legend>
             <div class="radio-inline">
-              <input type="radio" id="yes" name="tatuagem" value="Yes" required>
+              <input type="radio" id="yes" name="fi-text-ja-tatuou" value="Yes">
               <label for="yes">Yes</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="no" name="tatuagem" value="No" required>
+              <input type="radio" id="no" name="fi-text-ja-tatuou" value="No">
               <label for="no">No</label>
             </div>
           </fieldset>
           <fieldset>
             <legend>Best way to reach you?</legend>
             <div class="radio-inline">
-              <input type="radio" id="contact-ig-en" name="contato" value="Instagram" onchange="togglePhone('en')">
+              <input type="radio" id="contact-ig-en" name="fi-text-preferencia-contato" value="Instagram" onchange="togglePhone('en')">
               <label for="contact-ig-en">Instagram</label>
             </div>
             <div class="radio-inline">
-              <input type="radio" id="contact-wa-en" name="contato" value="WhatsApp" onchange="togglePhone('en')">
+              <input type="radio" id="contact-wa-en" name="fi-text-preferencia-contato" value="WhatsApp" onchange="togglePhone('en')">
               <label for="contact-wa-en">WhatsApp</label>
             </div>
           </fieldset>
           <div id="phone-field-en" class="hidden">
             <label for="phone">Phone with area code</label>
-            <input type="tel" id="phone" name="telefone">
+            <input type="tel" id="phone" name="fi-text-telefone">
           </div>
           <div class="honeypot" aria-hidden="true">
             <label for="website-en">Website</label>
