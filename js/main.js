@@ -167,6 +167,16 @@
         img.classList.add('lazy-loaded');
       }
       img.onclick = () => isFlash ? openFlash(num) : openLightbox(num);
+      // Keyboard access: the image is a button-like control.
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', img.alt);
+      img.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          isFlash ? openFlash(num) : openLightbox(num);
+        }
+      });
       wrapper.appendChild(img);
       if (isFlash) {
         const badge = document.createElement('span');
@@ -180,6 +190,7 @@
     galleryContainer.appendChild(galleryFragment);
     
     let currentIndex = 0;
+    let lightboxOpener = null;
 
     function updateReserveLink() {
       const num = imagensOrdenadas[currentIndex];
@@ -193,13 +204,22 @@
     }
 
     function openLightbox(num) {
+      lightboxOpener = document.activeElement;
       currentIndex = imagensOrdenadas.indexOf(num);
       document.getElementById("lightbox").style.display = "flex";
       updateLightboxImage();
       updateReserveLink();
+      const closeBtn = document.querySelector("#lightbox .close-btn");
+      if (closeBtn) closeBtn.focus();
     }
     function closeLightbox() {
-      document.getElementById("lightbox").style.display = "none";
+      const lightbox = document.getElementById("lightbox");
+      const wasOpen = lightbox.style.display === "flex";
+      lightbox.style.display = "none";
+      if (wasOpen && lightboxOpener && document.contains(lightboxOpener)) {
+        lightboxOpener.focus();
+      }
+      lightboxOpener = null;
     }
     function changeImage(direction) {
       currentIndex += direction;
@@ -374,6 +394,9 @@
     loadState();
     
     document.querySelectorAll('[role="button"]:not(button)').forEach(elem => {
+      // Gallery images have their own keydown handler; skip them here
+      // so Enter/Space doesn't open the lightbox twice.
+      if (elem.closest('.gallery')) return;
       if (!elem.hasAttribute('tabindex')) elem.setAttribute('tabindex', '0');
       elem.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elem.click(); }
