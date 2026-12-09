@@ -414,6 +414,10 @@
         document.body.classList.add("show-back");
       }
 
+      if (section !== "gallery" && window.scrollY > 0) {
+        document.getElementById(section === "info" ? "info" : "waitlist-section").scrollIntoView({ behavior: "smooth" });
+      }
+
       saveSection(section);
     }
 

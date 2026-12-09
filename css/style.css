@@ -397,6 +397,7 @@
       margin: 40px 0; padding: 20px;
       border: 1px solid var(--border); border-radius: 8px; background-color: var(--surface);
     }
+    #info, #waitlist-section { scroll-margin-top: 80px; }
     #waitlist-section h2 { margin-bottom: 20px; font-size: 20px; }
     #waitlist-section p  { margin-bottom: 20px; }
     #waitlist-section form { display: grid; grid-gap: 15px; }
