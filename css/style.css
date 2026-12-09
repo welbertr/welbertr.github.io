@@ -214,7 +214,7 @@
     
     .lightbox img {
       max-width: 90%;
-      max-height: 80%;
+      max-height: calc(100% - 96px);
       border-radius: 8px;
     }
 
