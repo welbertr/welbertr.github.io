@@ -4,6 +4,7 @@
   --input-bg: transparent;
   --text: #333;
   --strong-text: #222;
+  --top-name: #333;
   --label-text: #333;
   --text-muted: #737373;
   --hover-strong: #222;
@@ -334,7 +335,7 @@
     .top-name {
       font-family: 'Outfit', sans-serif;
       font-weight: 500; font-size: 13px;
-      text-transform: uppercase; color: #333;
+      text-transform: uppercase; color: var(--top-name);
       letter-spacing: 0.04em;
       background: none; border: none; padding: 0;
     }
@@ -670,6 +671,7 @@
     --input-bg: #121212;
     --text: #e0e0e0;
     --strong-text: #ddd;
+    --top-name: #eee;
     --label-text: #ccc;
     --text-muted: #999;
     --hover-strong: #eee;
