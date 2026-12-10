@@ -365,14 +365,14 @@
 
     function updateReserveLink() {
       const num = imagensOrdenadas[currentIndex];
-      // Wide fitted version: WhatsApp crops a tall image's link preview
-      // into a wide banner (huge zoom); the 1200x630 version shows the
-      // whole drawing in the preview.
-      const imageUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/images/wide/desenho${num}.jpg`;
+      // Page per drawing, not the image itself: WhatsApp uses the page's
+      // og:image (the wide version) for the preview, so it shows the whole
+      // drawing; opening the link shows the tall original at full size.
+      const pageUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/desenho${num}.html`;
       const isPt = getCurrentLanguage() === "pt";
       const msg = isPt
-        ? `Olá, tenho interesse em agendar uma tatuagem. Segue o desenho: ${imageUrl}`
-        : `Hi, I'm interested in booking a tattoo. Here's the design: ${imageUrl}`;
+        ? `Olá, tenho interesse em agendar uma tatuagem. Segue o desenho: ${pageUrl}`
+        : `Hi, I'm interested in booking a tattoo. Here's the design: ${pageUrl}`;
       document.getElementById("lightbox-reserve-btn").href =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
