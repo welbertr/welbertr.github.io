@@ -216,6 +216,18 @@
       max-width: 90%;
       max-height: calc(100% - 96px);
       border-radius: 8px;
+      touch-action: pan-y;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      top: 28px;
+      left: 24px;
+      color: rgba(255,255,255,0.6);
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.1em;
     }
 
     .lightbox-contact-btn {
@@ -251,41 +263,40 @@
 
     .close-btn, .prev-btn, .next-btn {
       position: absolute;
-      background: var(--dialog-btn-bg);
-      border: 1px solid var(--dialog-btn-border);
-      box-shadow: var(--dialog-btn-shadow);
-      color: var(--dialog-btn-color);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: rgba(255,255,255,0.75);
       cursor: pointer;
-      transition: opacity 0.3s ease, background 0.3s ease;
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
+      transition: opacity 0.2s ease, color 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
+      opacity: 0.75;
     }
     
     .close-btn:hover, .prev-btn:hover, .next-btn:hover {
-      background: var(--dialog-btn-bg-hover);
-      box-shadow: var(--dialog-btn-shadow-hover);
+      opacity: 1;
+      color: #fff;
     }
     
     .close-btn {
       top: 20px;
       right: 20px;
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 30px;
+      font-weight: 300;
       z-index: 9999;
-      background: var(--close-btn-bg);
-      border: 1px solid var(--close-btn-border);
-      color: var(--dialog-btn-color);
-      box-shadow: var(--dialog-btn-shadow);
+      width: 40px;
+      height: 40px;
     }
     
     .prev-btn, .next-btn {
       top: 50%;
       transform: translateY(-50%);
-      font-size: 24px;
+      font-size: 44px;
+      font-weight: 300;
+      width: 44px;
+      height: 44px;
     }
     
     .prev-btn { left: 20px; }

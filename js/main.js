@@ -328,6 +328,7 @@
     }
     function updateLightboxImage() {
       document.getElementById("lightbox-img").src = `images/desenho${imagensOrdenadas[currentIndex]}.jpg`;
+      document.getElementById("lightbox-counter").textContent = (currentIndex + 1) + " / " + imagensOrdenadas.length;
       // Preload the neighbours so swiping does not wait for a ~300 KB download.
       const prev = imagensOrdenadas[(currentIndex - 1 + imagensOrdenadas.length) % imagensOrdenadas.length];
       const next = imagensOrdenadas[(currentIndex + 1) % imagensOrdenadas.length];
@@ -338,6 +339,20 @@
       const img = new Image();
       img.src = `images/desenho${num}.jpg`;
     }
+
+    // Swipe/drag on the lightbox image: horizontal drag passes the drawing.
+    (function() {
+      const img = document.getElementById("lightbox-img");
+      let swipeStartX = null;
+      img.addEventListener("pointerdown", function(e) { swipeStartX = e.clientX; });
+      img.addEventListener("pointerup", function(e) {
+        if (swipeStartX === null) return;
+        const dx = e.clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(dx) > 50) changeImage(dx < 0 ? 1 : -1);
+      });
+      img.addEventListener("pointercancel", function() { swipeStartX = null; });
+    })();
     
     document.querySelectorAll('.waitlist-link[data-action="open-waitlist"]').forEach(link => {
       link.addEventListener('click', function(e) {
