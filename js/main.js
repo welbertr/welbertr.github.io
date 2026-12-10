@@ -444,8 +444,7 @@
       tattooIndex = i;
       document.getElementById("tattoos-lightbox").style.display = "flex";
       updateTattoosLightboxImage();
-      const closeBtn = document.querySelector("#tattoos-lightbox .close-btn");
-      if (closeBtn) closeBtn.focus();
+      document.getElementById("tattoos-lightbox-img").focus();
     }
     function closeTattoosLightbox() {
       const lightbox = document.getElementById("tattoos-lightbox");
