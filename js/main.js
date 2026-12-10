@@ -350,6 +350,12 @@
         swipeStartX = e.clientX;
         dragging = true;
         img.style.transition = "none";
+        // Keep the drag on the image even if the finger/mouse leaves it:
+        // without capture, pointerup outside the image would never fire
+        // and the photo would stay stuck mid-drag.
+        if (img.setPointerCapture) {
+          try { img.setPointerCapture(e.pointerId); } catch (err) {}
+        }
       });
       img.addEventListener("pointermove", function(e) {
         if (!dragging || swipeStartX === null) return;
