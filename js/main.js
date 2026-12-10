@@ -365,7 +365,10 @@
 
     function updateReserveLink() {
       const num = imagensOrdenadas[currentIndex];
-      const imageUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/images/desenho${num}.jpg`;
+      // Wide fitted version: WhatsApp crops a tall image's link preview
+      // into a wide banner (huge zoom); the 1200x630 version shows the
+      // whole drawing in the preview.
+      const imageUrl = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, '')}/images/wide/desenho${num}.jpg`;
       const isPt = getCurrentLanguage() === "pt";
       const msg = isPt
         ? `Olá, tenho interesse em agendar uma tatuagem. Segue o desenho: ${imageUrl}`
