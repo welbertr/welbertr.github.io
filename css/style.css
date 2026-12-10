@@ -431,6 +431,8 @@
     #info, #waitlist-section { scroll-margin-top: 80px; }
     #waitlist-section h2 { margin-bottom: 20px; font-size: 20px; }
     #waitlist-section p  { margin-bottom: 20px; }
+    .agenda-line { font-size: 13px; color: var(--text-muted); }
+    .agenda-line strong { font-weight: 500; color: var(--text); }
     #waitlist-section form { display: grid; grid-gap: 15px; }
     #waitlist-section label { font-weight: 500; margin-bottom: 5px; display: block; }
     #waitlist-section input,
