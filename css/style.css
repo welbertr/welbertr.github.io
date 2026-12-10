@@ -421,7 +421,7 @@
     #contato-info a.email:hover,
     #contato-info a.whatsapp:hover { color: var(--contact-link-hover); text-decoration: none; }
     
-    .waitlist-link { color: #007BFF; text-decoration: none; font-weight: 500; }
+    .waitlist-link { color: var(--text); text-decoration: underline; font-weight: 500; }
     .waitlist-link:hover { text-decoration: underline; }
     
     #waitlist-section {
@@ -451,6 +451,26 @@
       cursor: pointer; transition: background-color 0.3s ease;
     }
     #waitlist-section button:hover { background-color: #333; }
+    /* File upload button: same black style as the submit button, not the browser default. */
+    #foto::file-selector-button,
+    #foto::-webkit-file-upload-button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      margin-right: 12px;
+      cursor: pointer;
+    }
+    #foto::file-selector-button:hover,
+    #foto::-webkit-file-upload-button:hover {
+      background-color: #333;
+    }
     #waitlist-section button:disabled { opacity: 0.6; cursor: default; }
     /* Honeypot anti-spam: offscreen, never display:none, so bots fill it and humans never see it. */
     .honeypot {
