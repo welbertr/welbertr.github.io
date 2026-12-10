@@ -340,18 +340,56 @@
       img.src = `images/desenho${num}.jpg`;
     }
 
-    // Swipe/drag on the lightbox image: horizontal drag passes the drawing.
+    // Swipe/drag on the lightbox image: the photo follows the finger
+    // while dragging, then slides out and the next one slides in.
     (function() {
       const img = document.getElementById("lightbox-img");
       let swipeStartX = null;
-      img.addEventListener("pointerdown", function(e) { swipeStartX = e.clientX; });
-      img.addEventListener("pointerup", function(e) {
-        if (swipeStartX === null) return;
+      let dragging = false;
+      img.addEventListener("pointerdown", function(e) {
+        swipeStartX = e.clientX;
+        dragging = true;
+        img.style.transition = "none";
+      });
+      img.addEventListener("pointermove", function(e) {
+        if (!dragging || swipeStartX === null) return;
+        img.style.transform = "translateX(" + (e.clientX - swipeStartX) + "px)";
+      });
+      function endSwipe(e) {
+        if (!dragging || swipeStartX === null) return;
+        dragging = false;
         const dx = e.clientX - swipeStartX;
         swipeStartX = null;
-        if (Math.abs(dx) > 50) changeImage(dx < 0 ? 1 : -1);
+        if (Math.abs(dx) > 50) {
+          const dir = dx < 0 ? 1 : -1;
+          img.style.transition = "transform 0.2s ease";
+          img.style.transform = "translateX(" + (dir > 0 ? "-100%" : "100%") + ")";
+          setTimeout(function() {
+            changeImage(dir);
+            img.style.transition = "none";
+            img.style.transform = "translateX(" + (dir > 0 ? "100%" : "-100%") + ")";
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                img.style.transition = "transform 0.25s ease";
+                img.style.transform = "translateX(0)";
+                setTimeout(function() { img.style.transition = ""; }, 250);
+              });
+            });
+          }, 200);
+        } else {
+          img.style.transition = "transform 0.25s ease";
+          img.style.transform = "translateX(0)";
+          setTimeout(function() { img.style.transition = ""; }, 250);
+        }
+      }
+      img.addEventListener("pointerup", endSwipe);
+      img.addEventListener("pointercancel", function() {
+        dragging = false;
+        swipeStartX = null;
+        img.style.transition = "transform 0.25s ease";
+        img.style.transform = "translateX(0)";
+        setTimeout(function() { img.style.transition = ""; }, 250);
       });
-      img.addEventListener("pointercancel", function() { swipeStartX = null; });
     })();
     
     document.querySelectorAll('.waitlist-link[data-action="open-waitlist"]').forEach(link => {
