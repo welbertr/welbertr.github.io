@@ -213,11 +213,12 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
     <button class="close-btn" onclick="closeLightbox()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
-    <button class="prev-btn" onclick="changeImage(-1)" data-i18n-aria-label="lightbox.prev" aria-label="Imagem anterior">&lt;</button>
-    <img id="lightbox-img" src="" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+    <button class="prev-btn" onclick="changeImage(-1)" data-i18n-aria-label="lightbox.prev" aria-label="Imagem anterior">&lsaquo;</button>
+    <img id="lightbox-img" src="" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+    <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
     <a class="lightbox-contact-btn" id="lightbox-reserve-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="lightbox.reserve">RESERVAR</a>
     <span class="lightbox-availability-note" id="lightbox-availability-note" data-i18n="lightbox.availability">Disponibilidade sob consulta.</span>
-    <button class="next-btn" onclick="changeImage(1)" data-i18n-aria-label="lightbox.next" aria-label="Próxima imagem">&gt;</button>
+    <button class="next-btn" onclick="changeImage(1)" data-i18n-aria-label="lightbox.next" aria-label="Próxima imagem">&rsaquo;</button>
   </div>
 
   <script src="js/main.js"></script>
