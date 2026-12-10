@@ -189,6 +189,30 @@
       outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
+
+    /* Healed tattoos: small grid below the drawings, same look as the gallery. */
+    #tattoos-section { margin: 40px 0 20px; }
+    #tattoos-section h2 { font-size: 20px; margin-bottom: 20px; }
+    .tattoos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .tattoos-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      background-color: var(--gallery-bg);
+      display: block;
+    }
+    @media (min-width: 1024px) {
+      .tattoos-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    @media (min-width: 1440px) {
+      .tattoos-grid { gap: 16px; }
+    }
     
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
