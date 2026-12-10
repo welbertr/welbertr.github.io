@@ -218,6 +218,10 @@
         if (e.key === "ArrowLeft")  changeImage(-1);
         if (e.key === "ArrowRight") changeImage(1);
       }
+      if (document.getElementById("tattoos-lightbox").style.display === "flex") {
+        if (e.key === "ArrowLeft")  changeTattooImage(-1);
+        if (e.key === "ArrowRight") changeTattooImage(1);
+      }
     });
 
     if (window.location.search.includes('fbclid')) {
@@ -426,6 +430,14 @@
 
     function updateTattoosLightboxImage() {
       document.getElementById("tattoos-lightbox-img").src = `images/tatuagens/tattoo-0${tattooImages[tattooIndex]}.jpg`;
+      const prev = tattooImages[(tattooIndex - 1 + tattooImages.length) % tattooImages.length];
+      const next = tattooImages[(tattooIndex + 1) % tattooImages.length];
+      preloadTattooImage(prev);
+      preloadTattooImage(next);
+    }
+    function preloadTattooImage(num) {
+      const img = new Image();
+      img.src = `images/tatuagens/tattoo-0${num}.jpg`;
     }
     function openTattoosLightbox(i) {
       tattoosLightboxOpener = document.activeElement;
@@ -444,9 +456,67 @@
       }
       tattoosLightboxOpener = null;
     }
+    function changeTattooImage(direction) {
+      tattooIndex += direction;
+      if (tattooIndex < 0) tattooIndex = tattooImages.length - 1;
+      if (tattooIndex >= tattooImages.length) tattooIndex = 0;
+      updateTattoosLightboxImage();
+    }
 
-    // One photo at a time on purpose: no swipe, no arrow keys. To see
-    // another photo, close with the X and tap a different one in the row.
+    // Swipe/drag on the tattoos lightbox image, same as the drawings one.
+    (function() {
+      const img = document.getElementById("tattoos-lightbox-img");
+      let swipeStartX = null;
+      let dragging = false;
+      img.addEventListener("pointerdown", function(e) {
+        swipeStartX = e.clientX;
+        dragging = true;
+        img.style.transition = "none";
+        if (img.setPointerCapture) {
+          try { img.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+      img.addEventListener("pointermove", function(e) {
+        if (!dragging || swipeStartX === null) return;
+        img.style.transform = "translateX(" + (e.clientX - swipeStartX) + "px)";
+      });
+      function endSwipe(e) {
+        if (!dragging || swipeStartX === null) return;
+        dragging = false;
+        const dx = e.clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(dx) > 50) {
+          const dir = dx < 0 ? 1 : -1;
+          img.style.transition = "transform 0.2s ease";
+          img.style.transform = "translateX(" + (dir > 0 ? "-100%" : "100%") + ")";
+          setTimeout(function() {
+            changeTattooImage(dir);
+            img.style.transition = "none";
+            img.style.transform = "translateX(" + (dir > 0 ? "100%" : "-100%") + ")";
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                img.style.transition = "transform 0.25s ease";
+                img.style.transform = "translateX(0)";
+                setTimeout(function() { img.style.transition = ""; }, 250);
+              });
+            });
+          }, 200);
+        } else {
+          img.style.transition = "transform 0.25s ease";
+          img.style.transform = "translateX(0)";
+          setTimeout(function() { img.style.transition = ""; }, 250);
+        }
+      }
+      img.addEventListener("pointerup", endSwipe);
+      img.addEventListener("pointercancel", function() {
+        dragging = false;
+        swipeStartX = null;
+        img.style.transition = "transform 0.25s ease";
+        img.style.transform = "translateX(0)";
+        setTimeout(function() { img.style.transition = ""; }, 250);
+      });
+    })();
+
     document.querySelectorAll('.tattoos-row img').forEach(function(el, i) {
       el.addEventListener('click', function() { openTattoosLightbox(i); });
       el.addEventListener('keydown', function(e) {
