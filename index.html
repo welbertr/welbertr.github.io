@@ -78,14 +78,13 @@
     <section id="gallery-section" class="section">
       <div class="gallery" data-i18n-aria-label="a11y.gallery" aria-label="Galeria de desenhos"></div>
       <div id="tattoos-section">
-        <h2 data-i18n="tattoos.title">Tatuagens</h2>
-        <div class="tattoos-grid" data-i18n-aria-label="a11y.tattoos" aria-label="Galeria de tatuagens">
-          <img src="images/tatuagens/tattoo-01.jpg" alt="" loading="lazy" data-i18n-alt="tattoos.alt1">
-          <img src="images/tatuagens/tattoo-02.jpg" alt="" loading="lazy" data-i18n-alt="tattoos.alt2">
-          <img src="images/tatuagens/tattoo-03.jpg" alt="" loading="lazy" data-i18n-alt="tattoos.alt3">
-          <img src="images/tatuagens/tattoo-04.jpg" alt="" loading="lazy" data-i18n-alt="tattoos.alt4">
-          <img src="images/tatuagens/tattoo-05.jpg" alt="" loading="lazy" data-i18n-alt="tattoos.alt5">
-          <img src="images/tatuagens/tattoo-06.jpg" alt="" loading="lazy" data-i18n-alt="tattoos.alt6">
+        <div class="tattoos-row" data-i18n-aria-label="a11y.tattoos" aria-label="Galeria de tatuagens">
+          <img src="images/tatuagens/tattoo-01.jpg" alt="" loading="lazy" tabindex="0" role="button" data-i18n-alt="tattoos.alt1">
+          <img src="images/tatuagens/tattoo-02.jpg" alt="" loading="lazy" tabindex="0" role="button" data-i18n-alt="tattoos.alt2">
+          <img src="images/tatuagens/tattoo-03.jpg" alt="" loading="lazy" tabindex="0" role="button" data-i18n-alt="tattoos.alt3">
+          <img src="images/tatuagens/tattoo-04.jpg" alt="" loading="lazy" tabindex="0" role="button" data-i18n-alt="tattoos.alt4">
+          <img src="images/tatuagens/tattoo-05.jpg" alt="" loading="lazy" tabindex="0" role="button" data-i18n-alt="tattoos.alt5">
+          <img src="images/tatuagens/tattoo-06.jpg" alt="" loading="lazy" tabindex="0" role="button" data-i18n-alt="tattoos.alt6">
         </div>
       </div>
     </section>
@@ -230,6 +229,14 @@
     <a class="lightbox-contact-btn" id="lightbox-reserve-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="lightbox.reserve">RESERVAR</a>
     <span class="lightbox-availability-note" id="lightbox-availability-note" data-i18n="lightbox.availability">Consulte disponibilidade.</span>
     <button class="next-btn" onclick="changeImage(1)" data-i18n-aria-label="lightbox.next" aria-label="Próxima imagem">&rsaquo;</button>
+  </div>
+
+  <div class="lightbox" id="tattoos-lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
+    <button class="close-btn" onclick="closeTattoosLightbox()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
+    <button class="prev-btn" onclick="changeTattooImage(-1)" data-i18n-aria-label="lightbox.prev" aria-label="Imagem anterior">&lsaquo;</button>
+    <img id="tattoos-lightbox-img" src="" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+    <span class="lightbox-counter" id="tattoos-lightbox-counter" aria-live="polite"></span>
+    <button class="next-btn" onclick="changeTattooImage(1)" data-i18n-aria-label="lightbox.next" aria-label="Próxima imagem">&rsaquo;</button>
   </div>
 
   <script src="js/main.js"></script>

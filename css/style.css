@@ -190,28 +190,38 @@
       outline-offset: 2px;
     }
 
-    /* Healed tattoos: small grid below the drawings, same look as the gallery. */
+    /* Tattoos: one horizontal row below the drawings, no title, no grid.
+       Flat prints with room to breathe, like a gallery wall (The Row / Inhotim). */
     #tattoos-section { margin: 40px 0 20px; }
-    #tattoos-section h2 { font-size: 20px; margin-bottom: 20px; }
-    .tattoos-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    .tattoos-row {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: none;
     }
-    .tattoos-grid img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      background-color: var(--gallery-bg);
+    .tattoos-row::-webkit-scrollbar { display: none; }
+    .tattoos-row img {
+      height: 240px;
+      width: auto;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      cursor: pointer;
       display: block;
     }
-    @media (min-width: 1024px) {
-      .tattoos-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tattoos-row img:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
     }
-    @media (min-width: 1440px) {
-      .tattoos-grid { gap: 16px; }
+    @media (min-width: 1024px) {
+      .tattoos-row img { height: 320px; }
+    }
+    /* The tattoos lightbox reuses the drawings lightbox styles; the photo
+       is flat (no radius) and needs less room below it: no RESERVAR here. */
+    #tattoos-lightbox img {
+      max-height: calc(100% - 32px);
+      border-radius: 0;
     }
     
     @keyframes fadeIn {
