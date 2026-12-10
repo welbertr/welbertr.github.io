@@ -193,6 +193,7 @@
     /* Tattoos: one horizontal row below the drawings, no title, no grid.
        Flat prints with room to breathe, like a gallery wall (The Row / Inhotim). */
     #tattoos-section { margin: 40px 0 20px; }
+    .tattoos-divider { margin: 8px 0 32px; }
     .tattoos-row {
       display: flex;
       gap: 24px;
@@ -203,7 +204,7 @@
     }
     .tattoos-row::-webkit-scrollbar { display: none; }
     .tattoos-row img {
-      height: 240px;
+      height: 200px;
       width: auto;
       flex-shrink: 0;
       scroll-snap-align: start;
@@ -215,12 +216,15 @@
       outline-offset: 2px;
     }
     @media (min-width: 1024px) {
-      .tattoos-row img { height: 320px; }
+      .tattoos-row img { height: 280px; }
     }
     /* The tattoos lightbox reuses the drawings lightbox styles; the photo
-       is flat (no radius) and needs less room below it: no RESERVAR here. */
+       is flat (no radius) and floats smaller over the page, so the gallery
+       stays visible behind it. No RESERVAR here. */
+    #tattoos-lightbox { background: rgba(0,0,0,0.55); }
     #tattoos-lightbox img {
-      max-height: calc(100% - 32px);
+      max-width: 82%;
+      max-height: 72%;
       border-radius: 0;
     }
     
