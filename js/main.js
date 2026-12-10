@@ -517,6 +517,11 @@
       });
     })();
 
+    // Clicking the dark area around the photo closes it — no need for the X.
+    document.getElementById("tattoos-lightbox").addEventListener("click", function(e) {
+      if (e.target === this) closeTattoosLightbox();
+    });
+
     document.querySelectorAll('.tattoos-row img').forEach(function(el, i) {
       el.addEventListener('click', function() { openTattoosLightbox(i); });
       el.addEventListener('keydown', function(e) {
