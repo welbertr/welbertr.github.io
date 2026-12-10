@@ -190,7 +190,7 @@
   
   <!-- Sobre overlay -->
   <div class="sobre-overlay" id="sobre-overlay" role="dialog" aria-modal="true">
-    <button class="sobre-close" onclick="closeSobre()" data-i18n="sobre.close" data-i18n-aria-label="sobre.closeAria" aria-label="Fechar" id="sobre-close-btn">FECHAR</button>
+    <button class="sobre-close" onclick="closeTopLayerViaBack()" data-i18n="sobre.close" data-i18n-aria-label="sobre.closeAria" aria-label="Fechar" id="sobre-close-btn">FECHAR</button>
     <div class="sobre-overlay-inner">
 
       <!-- Coluna de texto (mobile: única coluna; desktop: esquerda) -->
@@ -223,7 +223,7 @@
   </div>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
-    <button class="close-btn" onclick="closeLightbox()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
+    <button class="close-btn" onclick="closeTopLayerViaBack()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
     <button class="prev-btn" onclick="changeImage(-1)" data-i18n-aria-label="lightbox.prev" aria-label="Imagem anterior">&lsaquo;</button>
     <img id="lightbox-img" src="" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
     <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
