@@ -1,7 +1,6 @@
     const state = {
       section:      sessionStorage.getItem("section") || "gallery",
       language:     localStorage.getItem("language")  || "pt",
-      currentImage: 0,
       history:      []
     };
     function getCurrentSection()  { return state.section; }
@@ -119,7 +118,7 @@
         "form.cidade": "City *",
         "form.instagram": "Instagram *",
         "form.email": "E-mail *",
-        "form.tamanho": "Tattoo size",
+        "form.tamanho": "Tattoo size (cm)",
         "form.local": "Body placement",
         "form.foto": "Reference photo",
         "form.jaTatuou": "Have you gotten tattooed by me before?",
@@ -148,6 +147,12 @@
     const WHATSAPP_NUMBER = (document.querySelector('#contact-section a.whatsapp')?.href || '').replace('https://wa.me/', '');
 
     function handleBack() {
+      if (pushedLayers > 0) {
+        // A browser entry exists for this section: unwind it and let the
+        // popstate handler run the section back below.
+        closeTopLayerViaBack();
+        return;
+      }
       if (state.history.length > 0) {
         const prev = state.history.pop();
         showSection(prev, true);
@@ -156,6 +161,48 @@
         showSection("gallery", true);
       }
     }
+
+    // System back button (Android Chrome): the site used to keep its own
+    // history only (state.history), so one press of the phone's back
+    // button left the page. Each layer now pushes a browser-history entry
+    // when it opens; a back press pops it and the popstate handler unwinds
+    // the topmost layer instead of leaving.
+    // The pushed states carry no data, so the browser forward button is
+    // not restored on purpose.
+    let pushedLayers = 0;
+    let backNavPending = false;
+
+    function pushLayerState() {
+      pushedLayers++;
+      history.pushState({ layer: true }, '');
+    }
+
+    function closeTopLayerViaBack() {
+      // Close path for the X / FECHAR / backdrop / Escape / in-page-back
+      // buttons: unwind one browser entry and let the popstate handler do
+      // the hiding. Guarded so a double tap cannot pop two entries.
+      if (backNavPending) return;
+      backNavPending = true;
+      history.back();
+    }
+
+    window.addEventListener('popstate', function() {
+      backNavPending = false;
+      pushedLayers = Math.max(0, pushedLayers - 1);
+      const lightbox = document.getElementById("lightbox");
+      const tattoosLightbox = document.getElementById("tattoos-lightbox");
+      const sobre = document.getElementById("sobre-overlay");
+      if (lightbox.style.display === "flex") {
+        closeLightbox();
+      } else if (tattoosLightbox.style.display === "flex") {
+        closeTattoosLightbox();
+      } else if (sobre.style.display === "block") {
+        closeSobre();
+      } else if (state.section !== "gallery") {
+        handleBack();
+      }
+      // else: top level, nothing open — the browser leaves the page.
+    });
 
     let sobreOpener = null;
 
@@ -168,6 +215,7 @@
         p.style.animation = '';
       });
       document.getElementById('sobre-overlay').style.display = 'block';
+      pushLayerState();
       document.documentElement.style.overflow = 'hidden';
       const closeBtn = document.getElementById('sobre-close-btn');
       if (closeBtn) closeBtn.focus();
@@ -202,9 +250,11 @@
 
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
-        closeSobre();
-        closeLightbox();
-        closeTattoosLightbox();
+        if (document.getElementById("lightbox").style.display === "flex"
+          || document.getElementById("tattoos-lightbox").style.display === "flex"
+          || document.getElementById("sobre-overlay").style.display === "block") {
+          closeTopLayerViaBack();
+        }
       }
       if (e.key === "Tab") {
         const lightbox = document.getElementById("lightbox");
@@ -328,6 +378,7 @@
       lightboxOpener = document.activeElement;
       currentIndex = imagensOrdenadas.indexOf(num);
       document.getElementById("lightbox").style.display = "flex";
+      pushLayerState();
       updateLightboxImage();
       updateReserveLink();
       const closeBtn = document.querySelector("#lightbox .close-btn");
@@ -443,6 +494,7 @@
       tattoosLightboxOpener = document.activeElement;
       tattooIndex = i;
       document.getElementById("tattoos-lightbox").style.display = "flex";
+      pushLayerState();
       updateTattoosLightboxImage();
       document.getElementById("tattoos-lightbox-img").focus();
     }
@@ -518,7 +570,7 @@
 
     // Clicking the dark area around the photo closes it — no need for the X.
     document.getElementById("tattoos-lightbox").addEventListener("click", function(e) {
-      if (e.target === this) closeTattoosLightbox();
+      if (e.target === this) closeTopLayerViaBack();
     });
 
     document.querySelectorAll('.tattoos-row img').forEach(function(el, i) {
@@ -593,6 +645,7 @@
 
       if (!isBack && state.section !== section) {
         state.history.push(state.section);
+        pushLayerState();
       }
 
       gallerySection.classList.add("hidden");
