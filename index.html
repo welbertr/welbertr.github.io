@@ -233,8 +233,10 @@
   </div>
 
   <div class="lightbox" id="tattoos-lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
-    <button class="close-btn" onclick="closeTattoosLightbox()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
-    <img id="tattoos-lightbox-img" src="" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+    <div class="tattoos-lightbox-frame">
+      <img id="tattoos-lightbox-img" src="" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+      <button class="close-btn" onclick="closeTattoosLightbox()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
+    </div>
   </div>
 
   <script src="js/main.js"></script>

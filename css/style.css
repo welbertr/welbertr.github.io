@@ -220,12 +220,24 @@
     }
     /* The tattoos lightbox reuses the drawings lightbox styles; the photo
        is flat (no radius) and floats smaller over the page, so the gallery
-       stays visible behind it. No RESERVAR here. */
+       stays visible behind it. No RESERVAR here. The X hangs on the
+       photo's own top-right corner instead of floating at the top of
+       the screen, far from the photo. */
     #tattoos-lightbox { background: rgba(0,0,0,0.55); }
-    #tattoos-lightbox img {
+    #tattoos-lightbox .tattoos-lightbox-frame {
+      position: relative;
+      display: flex;
       max-width: 70%;
       max-height: 60%;
+    }
+    #tattoos-lightbox .tattoos-lightbox-frame img {
+      max-width: 100%;
+      max-height: 100%;
       border-radius: 0;
+    }
+    #tattoos-lightbox .close-btn {
+      top: -18px;
+      right: -18px;
     }
     
     @keyframes fadeIn {
