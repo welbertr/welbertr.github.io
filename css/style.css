@@ -84,6 +84,8 @@
       text-align: left;
       font-size: 14px;
       position: relative;
+      /* No blue flash when tapping on mobile. */
+      -webkit-tap-highlight-color: transparent;
     }
     
     header.sticky-header {
@@ -216,7 +218,12 @@
       max-width: 90%;
       max-height: calc(100% - 96px);
       border-radius: 8px;
-      touch-action: pan-y;
+      /* The image owns the touch: the browser must never claim the drag
+         for scrolling or selection, or the photo won't follow the finger. */
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .lightbox-counter {
@@ -385,7 +392,9 @@
       overflow: hidden;
       max-height: 0;
       opacity: 0;
-      transition: max-height 0.4s ease, opacity 0.4s ease;
+      /* Opacity fades fast so the closing content doesn't ghost over
+         the next section while the box collapses. */
+      transition: max-height 0.4s ease, opacity 0.15s ease;
       pointer-events: none;
     }
     .accordion-content.active {
