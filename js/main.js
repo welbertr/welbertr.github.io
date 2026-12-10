@@ -19,7 +19,6 @@
         "a11y.toggleGallery": "Alternar entre galeria e informações",
         "a11y.toggleLang": "Alternar idioma",
         "a11y.gallery": "Galeria de desenhos",
-        "tattoos.title": "Tatuagens",
         "a11y.tattoos": "Galeria de tatuagens",
         "tattoos.alt1": "Tatuagem de orquídea no braço",
         "tattoos.alt2": "Tatuagem de estrela nas costas",
@@ -84,7 +83,6 @@
         "a11y.toggleGallery": "Switch between gallery and info",
         "a11y.toggleLang": "Switch language",
         "a11y.gallery": "Gallery of drawings",
-        "tattoos.title": "Tattoos",
         "a11y.tattoos": "Tattoo gallery",
         "tattoos.alt1": "Orchid tattoo on the arm",
         "tattoos.alt2": "Star tattoo on the back",
@@ -206,16 +204,23 @@
       if (e.key === "Escape") {
         closeSobre();
         closeLightbox();
+        closeTattoosLightbox();
       }
       if (e.key === "Tab") {
         const lightbox = document.getElementById("lightbox");
         if (lightbox.style.display === "flex") trapFocus(lightbox, e);
+        const tattoosLightbox = document.getElementById("tattoos-lightbox");
+        if (tattoosLightbox.style.display === "flex") trapFocus(tattoosLightbox, e);
         const sobre = document.getElementById("sobre-overlay");
         if (sobre.style.display === "block") trapFocus(sobre, e);
       }
       if (document.getElementById("lightbox").style.display === "flex") {
         if (e.key === "ArrowLeft")  changeImage(-1);
         if (e.key === "ArrowRight") changeImage(1);
+      }
+      if (document.getElementById("tattoos-lightbox").style.display === "flex") {
+        if (e.key === "ArrowLeft")  changeTattooImage(-1);
+        if (e.key === "ArrowRight") changeTattooImage(1);
       }
     });
 
@@ -415,7 +420,111 @@
         setTimeout(function() { img.style.transition = ""; }, 250);
       });
     })();
-    
+
+    // Tattoos lightbox: same swipe/keys as the drawings lightbox, but no
+    // RESERVAR and no availability note — a tattoo photo has no drawing
+    // to book. The row photos open here when tapped or Enter/Space.
+    const tattooImages = [1, 2, 3, 4, 5, 6];
+    let tattooIndex = 0;
+    let tattoosLightboxOpener = null;
+
+    function updateTattoosLightboxImage() {
+      document.getElementById("tattoos-lightbox-img").src = `images/tatuagens/tattoo-0${tattooImages[tattooIndex]}.jpg`;
+      document.getElementById("tattoos-lightbox-counter").textContent = (tattooIndex + 1) + " / " + tattooImages.length;
+      const prev = tattooImages[(tattooIndex - 1 + tattooImages.length) % tattooImages.length];
+      const next = tattooImages[(tattooIndex + 1) % tattooImages.length];
+      preloadTattooImage(prev);
+      preloadTattooImage(next);
+    }
+    function preloadTattooImage(num) {
+      const img = new Image();
+      img.src = `images/tatuagens/tattoo-0${num}.jpg`;
+    }
+    function openTattoosLightbox(i) {
+      tattoosLightboxOpener = document.activeElement;
+      tattooIndex = i;
+      document.getElementById("tattoos-lightbox").style.display = "flex";
+      updateTattoosLightboxImage();
+      const closeBtn = document.querySelector("#tattoos-lightbox .close-btn");
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeTattoosLightbox() {
+      const lightbox = document.getElementById("tattoos-lightbox");
+      const wasOpen = lightbox.style.display === "flex";
+      lightbox.style.display = "none";
+      if (wasOpen && tattoosLightboxOpener && document.contains(tattoosLightboxOpener)) {
+        tattoosLightboxOpener.focus();
+      }
+      tattoosLightboxOpener = null;
+    }
+    function changeTattooImage(direction) {
+      tattooIndex += direction;
+      if (tattooIndex < 0) tattooIndex = tattooImages.length - 1;
+      if (tattooIndex >= tattooImages.length) tattooIndex = 0;
+      updateTattoosLightboxImage();
+    }
+
+    // Swipe/drag on the tattoos lightbox image, same as the drawings one.
+    (function() {
+      const img = document.getElementById("tattoos-lightbox-img");
+      let swipeStartX = null;
+      let dragging = false;
+      img.addEventListener("pointerdown", function(e) {
+        swipeStartX = e.clientX;
+        dragging = true;
+        img.style.transition = "none";
+        if (img.setPointerCapture) {
+          try { img.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+      img.addEventListener("pointermove", function(e) {
+        if (!dragging || swipeStartX === null) return;
+        img.style.transform = "translateX(" + (e.clientX - swipeStartX) + "px)";
+      });
+      function endSwipe(e) {
+        if (!dragging || swipeStartX === null) return;
+        dragging = false;
+        const dx = e.clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(dx) > 50) {
+          const dir = dx < 0 ? 1 : -1;
+          img.style.transition = "transform 0.2s ease";
+          img.style.transform = "translateX(" + (dir > 0 ? "-100%" : "100%") + ")";
+          setTimeout(function() {
+            changeTattooImage(dir);
+            img.style.transition = "none";
+            img.style.transform = "translateX(" + (dir > 0 ? "100%" : "-100%") + ")";
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                img.style.transition = "transform 0.25s ease";
+                img.style.transform = "translateX(0)";
+                setTimeout(function() { img.style.transition = ""; }, 250);
+              });
+            });
+          }, 200);
+        } else {
+          img.style.transition = "transform 0.25s ease";
+          img.style.transform = "translateX(0)";
+          setTimeout(function() { img.style.transition = ""; }, 250);
+        }
+      }
+      img.addEventListener("pointerup", endSwipe);
+      img.addEventListener("pointercancel", function() {
+        dragging = false;
+        swipeStartX = null;
+        img.style.transition = "transform 0.25s ease";
+        img.style.transform = "translateX(0)";
+        setTimeout(function() { img.style.transition = ""; }, 250);
+      });
+    })();
+
+    document.querySelectorAll('.tattoos-row img').forEach(function(el, i) {
+      el.addEventListener('click', function() { openTattoosLightbox(i); });
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTattoosLightbox(i); }
+      });
+    });
+
     document.querySelectorAll('.waitlist-link[data-action="open-waitlist"]').forEach(link => {
       link.addEventListener('click', function(e) {
         e.preventDefault();
