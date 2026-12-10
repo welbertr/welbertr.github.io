@@ -204,7 +204,7 @@
     }
     .tattoos-row::-webkit-scrollbar { display: none; }
     .tattoos-row img {
-      height: 200px;
+      height: 160px;
       width: auto;
       flex-shrink: 0;
       scroll-snap-align: start;
@@ -216,15 +216,15 @@
       outline-offset: 2px;
     }
     @media (min-width: 1024px) {
-      .tattoos-row img { height: 280px; }
+      .tattoos-row img { height: 240px; }
     }
     /* The tattoos lightbox reuses the drawings lightbox styles; the photo
        is flat (no radius) and floats smaller over the page, so the gallery
        stays visible behind it. No RESERVAR here. */
     #tattoos-lightbox { background: rgba(0,0,0,0.55); }
     #tattoos-lightbox img {
-      max-width: 82%;
-      max-height: 72%;
+      max-width: 70%;
+      max-height: 60%;
       border-radius: 0;
     }
     

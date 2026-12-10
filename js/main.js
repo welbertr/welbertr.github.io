@@ -426,15 +426,6 @@
 
     function updateTattoosLightboxImage() {
       document.getElementById("tattoos-lightbox-img").src = `images/tatuagens/tattoo-0${tattooImages[tattooIndex]}.jpg`;
-      document.getElementById("tattoos-lightbox-counter").textContent = (tattooIndex + 1) + " / " + tattooImages.length;
-      const prev = tattooImages[(tattooIndex - 1 + tattooImages.length) % tattooImages.length];
-      const next = tattooImages[(tattooIndex + 1) % tattooImages.length];
-      preloadTattooImage(prev);
-      preloadTattooImage(next);
-    }
-    function preloadTattooImage(num) {
-      const img = new Image();
-      img.src = `images/tatuagens/tattoo-0${num}.jpg`;
     }
     function openTattoosLightbox(i) {
       tattoosLightboxOpener = document.activeElement;
