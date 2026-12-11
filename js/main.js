@@ -29,7 +29,7 @@
         "info.quote": "Orçamento",
         "info.quoteText": "Me manda a imagem de referência ou o flash escolhido, o local do corpo e o tamanho aproximado em cm. Com essas informações consigo te passar uma estimativa.",
         "info.deposit": "Agendamento e sinal",
-        "info.depositText": "Solicito um sinal de R$100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.",
+        "info.depositText": "Solicito um sinal de R$ 100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.",
         "info.sessionDay": "No dia da sessão",
         "info.tip1": "Faça uma refeição antes de vir",
         "info.tip2": "Evite álcool na véspera",
@@ -236,7 +236,14 @@
     function trapFocus(container, e) {
       const focusable = [...container.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
         .filter(el => !el.disabled && (el.offsetParent !== null || getComputedStyle(el).position === 'fixed'));
-      if (focusable.length === 0) return;
+      if (focusable.length === 0) {
+        // No buttons inside (tattoos lightbox): hold focus on the photo
+        // itself instead of letting Tab escape to the page behind.
+        e.preventDefault();
+        const fallback = container.querySelector('[tabindex="-1"]');
+        if (fallback) fallback.focus();
+        return;
+      }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -804,7 +811,7 @@
         // Send nothing; fake success so the bot cannot tell it was blocked.
         const honeypot = form.querySelector('[name="website"]');
         if (honeypot && honeypot.value) {
-          responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${dict["form.success"]}</p>`;
+          responseContainer.innerHTML = `<p class="form-msg form-msg--success">&#10003; ${dict["form.success"]}</p>`;
           form.reset();
           localStorage.removeItem('formData');
           return;
@@ -814,7 +821,7 @@
           submitButton.disabled = true;
           submitButton.textContent = dict["form.sending"];
         }
-        responseContainer.innerHTML = `<p style="color: #555;">${dict["form.sending"]}</p>`;
+        responseContainer.innerHTML = `<p class="form-msg form-msg--sending">${dict["form.sending"]}</p>`;
         const formData = new FormData(form);
         formData.delete('website'); // honeypot: never sent to Forminit
         // Drop empty optional fields so blank typed fields (e.g. age) are not sent.
@@ -827,14 +834,14 @@
             if (!response.ok) throw new Error('Forminit error: ' + response.status);
           })
           .then(() => {
-            responseContainer.innerHTML = `<p style="color: green; font-size: 16px;">&#10003; ${dict["form.success"]}</p>`;
+            responseContainer.innerHTML = `<p class="form-msg form-msg--success">&#10003; ${dict["form.success"]}</p>`;
             form.reset();
             localStorage.removeItem('formData');
             if (submitButton) submitButton.textContent = submitLabel;
             // Button stays disabled: the signup already went through.
           })
           .catch(() => {
-            responseContainer.innerHTML = `<p style="color: red; font-size: 16px;">&#10007; ${dict["form.error"]}</p>`;
+            responseContainer.innerHTML = `<p class="form-msg form-msg--error">&#10007; ${dict["form.error"]}</p>`;
             isSubmitting = false;
             if (submitButton) {
               submitButton.disabled = false;

@@ -5,10 +5,10 @@
   <meta name='viewport' content='width=device-width, initial-scale=1'/>
   <title>Welbert Rodrigues — Tatuador em Belo Horizonte</title>
   
-  <meta name="description" content="Site minimalista e intuitivo de Welbert Rodrigues com galeria de desenhos e informações para agendamento de tatuagens." />
+  <meta name="description" content="Welbert Rodrigues, tatuador em Belo Horizonte. Desenhos autorais de flores e padrões orgânicos — galeria, agendamento e lista de espera." />
   <meta name="keywords" content="Welbert Rodrigues, tatuagens, portfólio, agendamento, minimalista" />
   <meta property="og:title" content="Welbert Rodrigues" />
-  <meta property="og:description" content="Conheça o trabalho de Welbert Rodrigues e agende sua tatuagem." />
+  <meta property="og:description" content="Desenhos autorais de flores e padrões orgânicos. Conheça o trabalho de Welbert Rodrigues e agende sua tatuagem." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://welbertr.github.io" />
   <meta property="og:image" content="https://welbertr.github.io/images/preview.jpg" />
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Tatuagem de duas flores nas costas, trabalho de Welbert Rodrigues" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Welbert Rodrigues — Tatuador em Belo Horizonte" />
-  <meta name="twitter:description" content="Conheça o trabalho de Welbert Rodrigues e agende sua tatuagem." />
+  <meta name="twitter:description" content="Desenhos autorais de flores e padrões orgânicos. Conheça o trabalho de Welbert Rodrigues e agende sua tatuagem." />
   <meta name="twitter:image" content="https://welbertr.github.io/images/preview.jpg" />
   <meta name="twitter:image:alt" content="Tatuagem de duas flores nas costas, trabalho de Welbert Rodrigues" />
 
@@ -95,18 +95,18 @@
         <div class="accordion-section">
           <h2 id="btn-agendar" role="button" aria-expanded="false" aria-controls="agendar" onclick="toggleAccordion('agendar', 'btn-agendar')" data-i18n="info.howToBook">Como Agendar</h2>
           <div id="agendar" class="accordion-content" role="region" aria-labelledby="btn-agendar">
-            <p style="font-weight:500; margin-top:8px; color:#888;" data-i18n="info.quote">Orçamento</p>
+            <p class="info-subhead" data-i18n="info.quote">Orçamento</p>
             <p data-i18n="info.quoteText">Me manda a imagem de referência ou o flash escolhido, o local do corpo e o tamanho aproximado em cm. Com essas informações consigo te passar uma estimativa.</p>
-            <p style="font-weight:500; margin-top:16px; color:#888;" data-i18n="info.deposit">Agendamento e sinal</p>
-            <p data-i18n="info.depositText">Solicito um sinal de R$100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.</p>
-            <p style="font-weight:500; margin-top:16px; color:#888;" data-i18n="info.sessionDay">No dia da sessão</p>
+            <p class="info-subhead" data-i18n="info.deposit">Agendamento e sinal</p>
+            <p data-i18n="info.depositText">Solicito um sinal de R$ 100 para confirmar o agendamento, descontado do valor final. O sinal garante a reserva do horário e não é reembolsável em caso de cancelamento ou ausência.</p>
+            <p class="info-subhead" data-i18n="info.sessionDay">No dia da sessão</p>
             <ul>
               <li data-i18n="info.tip1">Faça uma refeição antes de vir</li>
               <li data-i18n="info.tip2">Evite álcool na véspera</li>
               <li data-i18n="info.tip3">Use roupas que facilitem o acesso à área tatuada</li>
               <li data-i18n="info.tip4">Chegue no horário combinado</li>
             </ul>
-            <p style="font-weight:500; margin-top:16px; color:#888;" data-i18n="info.waitlist">Lista de espera</p>
+            <p class="info-subhead" data-i18n="info.waitlist">Lista de espera</p>
             <p><span data-i18n="info.waitlistText">Não está na minha cidade? Entra na lista e te aviso quando tiver datas na sua região.</span> <a href="#" class="waitlist-link" data-action="open-waitlist" data-i18n="info.waitlistLink">Entrar na lista</a></p>
           </div>
         </div>
@@ -127,13 +127,13 @@
         <p class="agenda-line"><strong data-i18n="form.agendaLabel">Agenda</strong> — <span data-i18n="form.agendaDates"><span class="agenda-item">BH até 16/12</span> · <span class="agenda-item">RJ 05–10/01</span> · <span class="agenda-item">POA 06–09/02</span> · <span class="agenda-item">SP 13–16/02</span> · <span class="agenda-item">BSB 04–07/03</span></span></p>
         <form id="form">
           <label for="nome" data-i18n="form.nome">Nome *</label>
-          <input type="text" id="nome" name="fi-text-nome" required>
+          <input type="text" id="nome" name="fi-text-nome" autocomplete="name" required>
           <label for="cidade" data-i18n="form.cidade">Cidade *</label>
-          <input type="text" id="cidade" name="fi-text-cidade" required>
+          <input type="text" id="cidade" name="fi-text-cidade" autocomplete="address-level2" required>
           <label for="instagram" data-i18n="form.instagram">Instagram *</label>
           <input type="text" id="instagram" name="fi-text-instagram" required>
           <label for="email" data-i18n="form.email">E-mail *</label>
-          <input type="email" id="email" name="fi-sender-email" required>
+          <input type="email" id="email" name="fi-sender-email" autocomplete="email" required>
           <label for="tamanho" data-i18n="form.tamanho">Tamanho da tatuagem (cm)</label>
           <input type="text" id="tamanho" name="fi-text-tamanho" inputmode="decimal">
           <label for="local-do-corpo" data-i18n="form.local">Local do corpo</label>
@@ -164,7 +164,7 @@
           </fieldset>
           <div id="phone-field" class="hidden">
             <label for="telefone" data-i18n="form.telefone">Telefone com DDD</label>
-            <input type="tel" id="telefone" name="fi-text-telefone">
+            <input type="tel" id="telefone" name="fi-text-telefone" autocomplete="tel">
           </div>
           <label for="mensagem" data-i18n="form.mensagem">Mensagem</label>
           <textarea id="mensagem" name="fi-text-mensagem" rows="8"></textarea>
@@ -174,7 +174,7 @@
           </div>
           <button type="submit" data-i18n="form.submit">Inscrever-se</button>
         </form>
-        <div id="form-response" style="margin-top: 20px;" aria-live="polite"></div>
+        <div id="form-response" aria-live="polite"></div>
       </div>
     </section>
     
@@ -212,7 +212,7 @@
 
       <!-- Coluna lateral: visível só em desktop (1024px+) -->
       <div class="sobre-footer-col">
-        <div class="sobre-footer sobre-footer--side" style="display:none;">
+        <div class="sobre-footer sobre-footer--side">
           <div class="sobre-name">Welbert Rodrigues</div>
           <div class="sobre-role" data-i18n="sobre.role">Tatuador &amp; Ilustrador · desde 2019</div>
           <div class="sobre-location">Belo Horizonte, Brasil</div>
@@ -225,7 +225,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
     <button class="close-btn" onclick="closeTopLayerViaBack()" data-i18n-aria-label="lightbox.close" aria-label="Fechar">&times;</button>
     <button class="prev-btn" onclick="changeImage(-1)" data-i18n-aria-label="lightbox.prev" aria-label="Imagem anterior">&lsaquo;</button>
-    <img id="lightbox-img" src="" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+    <img id="lightbox-img" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
     <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
     <a class="lightbox-contact-btn" id="lightbox-reserve-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="lightbox.reserve">RESERVAR</a>
     <span class="lightbox-availability-note" id="lightbox-availability-note" data-i18n="lightbox.availability">Consulte disponibilidade.</span>
@@ -234,7 +234,7 @@
 
   <div class="lightbox" id="tattoos-lightbox" role="dialog" aria-modal="true" data-i18n-aria-label="lightbox.dialog" aria-label="Visualização ampliada">
     <div class="tattoos-lightbox-frame">
-      <img id="tattoos-lightbox-img" src="" tabindex="-1" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
+      <img id="tattoos-lightbox-img" tabindex="-1" draggable="false" data-i18n-alt="lightbox.imgAlt" alt="Imagem ampliada">
     </div>
   </div>
 
