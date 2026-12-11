@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: http://welbertrodrigues.com/sitemap.xml
