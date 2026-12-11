@@ -31,6 +31,8 @@
   --dialog-btn-shadow-hover: 0 6px 12px rgba(0,0,0,0.3);
   --close-btn-bg: rgba(255,255,255,0.9);
   --close-btn-border: rgba(0,0,0,0.6);
+  --success: #2e7d32;
+  --error: #c62828;
 }
 
     .skip-link {
@@ -111,11 +113,13 @@
       font-size: 18px;
       margin-top: 40px;
       font-weight: 500;
-      cursor: pointer;
       display: block;
       width: 100%;
       box-sizing: border-box;
     }
+
+    /* Only the clickable h2 gets the pointer cursor, not the form title. */
+    #btn-agendar { cursor: pointer; }
 
     .contact-title {
       display: inline-block;
@@ -285,7 +289,7 @@
     .lightbox-contact-btn {
       background: transparent;
       border: none;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.9);
       padding: 8px 0;
       font-family: 'Outfit', sans-serif;
       font-size: 11px;
@@ -399,11 +403,11 @@
 
     .top-back {
       background: none; border: none; padding: 0;
-      font-size: 16px; color: #737373; cursor: pointer;
+      font-size: 16px; color: var(--text-muted); cursor: pointer;
       transition: color 0.2s; line-height: 1;
       display: none; margin-right: 8px;
     }
-    .top-back:hover { color: #555; }
+    .top-back:hover { color: var(--body-soft); }
     body.show-back .top-back  { display: block; }
     body.show-back .top-name  { visibility: hidden; width: 0; overflow: hidden; padding: 0; }
     .top-name {
@@ -589,10 +593,10 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: #737373;
+      color: var(--text-muted);
       transition: color 0.3s;
     }
-    .sobre-teaser:hover .sobre-teaser-cta { color: #555; }
+    .sobre-teaser:hover .sobre-teaser-cta { color: var(--body-soft); }
 
     
     /* Coluna lateral do sobre: escondida por padrão, exibida em desktop */
@@ -728,7 +732,7 @@
       /* esconde o footer inline (mobile) no desktop */
       .sobre-footer.sobre-footer--inline { display: none; }
       /* mostra o footer coluna (desktop) */
-      .sobre-footer.sobre-footer--side { display: block !important; }
+      .sobre-footer.sobre-footer--side { display: block; }
       .sobre-footer {
         margin-top: 0;
         border-top: none;
@@ -765,6 +769,15 @@
 
     
 
+    /* Como Agendar subheads and form feedback: themed, no inline styles. */
+    .info-subhead { font-weight: 500; color: var(--text-muted); margin-top: 16px; }
+    #agendar .info-subhead:first-of-type { margin-top: 8px; }
+    #form-response { margin-top: 20px; }
+    .form-msg { font-size: 16px; }
+    .form-msg--success { color: var(--success); }
+    .form-msg--error { color: var(--error); }
+    .form-msg--sending { color: var(--text-muted); font-size: inherit; }
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121212;
@@ -799,5 +812,7 @@
     --dialog-btn-shadow-hover: 0 6px 12px rgba(0,0,0,0.6);
     --close-btn-bg: rgba(0,0,0,0.4);
     --close-btn-border: rgba(255,255,255,0.3);
+    --success: #66bb6a;
+    --error: #ef5350;
   }
 }
