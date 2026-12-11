@@ -576,6 +576,14 @@
       if (e.target === this) closeTopLayerViaBack();
     });
 
+    // Same for the drawings lightbox, but the X stays: the drawing fills
+    // most of the screen, so the visible X is the reliable way out and
+    // clicking outside is just a second one. Clicks on the drawing, the
+    // arrows, the counter or RESERVAR never reach this (target !== backdrop).
+    document.getElementById("lightbox").addEventListener("click", function(e) {
+      if (e.target === this) closeTopLayerViaBack();
+    });
+
     document.querySelectorAll('.tattoos-row img').forEach(function(el, i) {
       el.addEventListener('click', function() { openTattoosLightbox(i); });
       el.addEventListener('keydown', function(e) {
