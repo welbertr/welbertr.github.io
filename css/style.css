@@ -304,6 +304,28 @@
       color: #fff;
     }
 
+    .lightbox-body-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      color: rgba(255,255,255,0.9);
+      padding: 6px 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .lightbox-body-btn:hover {
+      color: #fff;
+      border-color: rgba(255,255,255,0.7);
+    }
+    .lightbox-body-btn[hidden] { display: none; }
+    /* Room for the extra button so nothing overflows small screens. */
+    .lightbox.has-body-btn img { max-height: calc(100% - 150px); }
+
     .lightbox-availability-note {
       background: transparent;
       border: none;
