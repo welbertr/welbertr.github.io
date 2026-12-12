@@ -73,9 +73,7 @@
         "lightbox.close": "Fechar",
         "lightbox.prev": "Imagem anterior",
         "lightbox.next": "Próxima imagem",
-        "lightbox.imgAlt": "Imagem ampliada",
-        "lightbox.viewBody": "No corpo",
-        "lightbox.bodyAlt": "Rascunho do desenho no corpo"
+        "lightbox.imgAlt": "Imagem ampliada"
       },
       en: {
         "meta.h1": "Welbert Rodrigues — Tattoo Artist in Belo Horizonte",
@@ -139,9 +137,7 @@
         "lightbox.close": "Close",
         "lightbox.prev": "Previous image",
         "lightbox.next": "Next image",
-        "lightbox.imgAlt": "Enlarged image",
-        "lightbox.viewBody": "On the body",
-        "lightbox.bodyAlt": "Sketch of the design on the body"
+        "lightbox.imgAlt": "Enlarged image"
       }
     };
 
@@ -196,9 +192,7 @@
       const lightbox = document.getElementById("lightbox");
       const tattoosLightbox = document.getElementById("tattoos-lightbox");
       const sobre = document.getElementById("sobre-overlay");
-      if (document.getElementById("lightbox-body-overlay").hidden === false) {
-        closeBodyOverlay();
-      } else if (lightbox.style.display === "flex") {
+      if (lightbox.style.display === "flex") {
         closeLightbox();
       } else if (tattoosLightbox.style.display === "flex") {
         closeTattoosLightbox();
@@ -277,8 +271,7 @@
         const sobre = document.getElementById("sobre-overlay");
         if (sobre.style.display === "block") trapFocus(sobre, e);
       }
-      if (document.getElementById("lightbox").style.display === "flex"
-        && document.getElementById("lightbox-body-overlay").hidden) {
+      if (document.getElementById("lightbox").style.display === "flex") {
         if (e.key === "ArrowLeft")  changeImage(-1);
         if (e.key === "ArrowRight") changeImage(1);
       }
@@ -377,32 +370,6 @@
     let currentIndex = 0;
     let lightboxOpener = null;
 
-    // Drawings that also have a body sketch (images/corpo/desenhoN.jpg):
-    // a floating thumbnail bottom-right opens the sketch over the drawing.
-    const desenhosComCorpo = { 62: true };
-
-    function updateBodyThumb() {
-      const thumb = document.getElementById("lightbox-body-thumb");
-      const num = imagensOrdenadas[currentIndex];
-      const hasBody = !!desenhosComCorpo[num];
-      thumb.hidden = !hasBody;
-      if (hasBody) {
-        document.getElementById("lightbox-body-thumb-img").src = `images/corpo/desenho${num}.jpg`;
-        document.getElementById("lightbox-body-img").src = `images/corpo/desenho${num}.jpg`;
-      }
-    }
-
-    function openBodyOverlay() {
-      const num = imagensOrdenadas[currentIndex];
-      if (!desenhosComCorpo[num]) return;
-      document.getElementById("lightbox-body-overlay").hidden = false;
-      pushLayerState();
-    }
-
-    function closeBodyOverlay() {
-      document.getElementById("lightbox-body-overlay").hidden = true;
-    }
-
     function updateReserveLink() {
       const num = imagensOrdenadas[currentIndex];
       // Page per drawing, not the image itself: WhatsApp uses the page's
@@ -428,7 +395,6 @@
       if (closeBtn) closeBtn.focus();
     }
     function closeLightbox() {
-      closeBodyOverlay();
       const lightbox = document.getElementById("lightbox");
       const wasOpen = lightbox.style.display === "flex";
       lightbox.style.display = "none";
@@ -445,9 +411,7 @@
       updateReserveLink();
     }
     function updateLightboxImage() {
-      closeBodyOverlay();
       document.getElementById("lightbox-img").src = `images/desenho${imagensOrdenadas[currentIndex]}.jpg`;
-      updateBodyThumb();
       document.getElementById("lightbox-counter").textContent = (currentIndex + 1) + " / " + imagensOrdenadas.length;
       // Preload the neighbours so swiping does not wait for a ~300 KB download.
       const prev = imagensOrdenadas[(currentIndex - 1 + imagensOrdenadas.length) % imagensOrdenadas.length];
