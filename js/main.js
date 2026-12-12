@@ -75,7 +75,7 @@
         "lightbox.next": "Próxima imagem",
         "lightbox.imgAlt": "Imagem ampliada",
         "lightbox.viewBody": "No corpo",
-        "lightbox.viewDesign": "Desenho"
+        "lightbox.bodyAlt": "Rascunho do desenho no corpo"
       },
       en: {
         "meta.h1": "Welbert Rodrigues — Tattoo Artist in Belo Horizonte",
@@ -141,7 +141,7 @@
         "lightbox.next": "Next image",
         "lightbox.imgAlt": "Enlarged image",
         "lightbox.viewBody": "On the body",
-        "lightbox.viewDesign": "Design"
+        "lightbox.bodyAlt": "Sketch of the design on the body"
       }
     };
 
@@ -196,7 +196,9 @@
       const lightbox = document.getElementById("lightbox");
       const tattoosLightbox = document.getElementById("tattoos-lightbox");
       const sobre = document.getElementById("sobre-overlay");
-      if (lightbox.style.display === "flex") {
+      if (document.getElementById("lightbox-body-overlay").hidden === false) {
+        closeBodyOverlay();
+      } else if (lightbox.style.display === "flex") {
         closeLightbox();
       } else if (tattoosLightbox.style.display === "flex") {
         closeTattoosLightbox();
@@ -275,7 +277,8 @@
         const sobre = document.getElementById("sobre-overlay");
         if (sobre.style.display === "block") trapFocus(sobre, e);
       }
-      if (document.getElementById("lightbox").style.display === "flex") {
+      if (document.getElementById("lightbox").style.display === "flex"
+        && document.getElementById("lightbox-body-overlay").hidden) {
         if (e.key === "ArrowLeft")  changeImage(-1);
         if (e.key === "ArrowRight") changeImage(1);
       }
@@ -375,29 +378,29 @@
     let lightboxOpener = null;
 
     // Drawings that also have a body sketch (images/corpo/desenhoN.jpg):
-    // the lightbox shows a "No corpo" toggle only for these.
+    // a floating thumbnail bottom-right opens the sketch over the drawing.
     const desenhosComCorpo = { 62: true };
-    let showingBody = false;
 
-    function updateBodyButton() {
-      const btn = document.getElementById("lightbox-body-btn");
+    function updateBodyThumb() {
+      const thumb = document.getElementById("lightbox-body-thumb");
       const num = imagensOrdenadas[currentIndex];
       const hasBody = !!desenhosComCorpo[num];
-      btn.hidden = !hasBody;
-      document.getElementById("lightbox").classList.toggle("has-body-btn", hasBody);
-      const dict = I18N[getCurrentLanguage()];
-      btn.textContent = showingBody ? dict["lightbox.viewDesign"] : dict["lightbox.viewBody"];
-      btn.setAttribute("aria-pressed", showingBody ? "true" : "false");
+      thumb.hidden = !hasBody;
+      if (hasBody) {
+        document.getElementById("lightbox-body-thumb-img").src = `images/corpo/desenho${num}.jpg`;
+        document.getElementById("lightbox-body-img").src = `images/corpo/desenho${num}.jpg`;
+      }
     }
 
-    function toggleBodyView() {
+    function openBodyOverlay() {
       const num = imagensOrdenadas[currentIndex];
       if (!desenhosComCorpo[num]) return;
-      showingBody = !showingBody;
-      document.getElementById("lightbox-img").src = showingBody
-        ? `images/corpo/desenho${num}.jpg`
-        : `images/desenho${num}.jpg`;
-      updateBodyButton();
+      document.getElementById("lightbox-body-overlay").hidden = false;
+      pushLayerState();
+    }
+
+    function closeBodyOverlay() {
+      document.getElementById("lightbox-body-overlay").hidden = true;
     }
 
     function updateReserveLink() {
@@ -425,6 +428,7 @@
       if (closeBtn) closeBtn.focus();
     }
     function closeLightbox() {
+      closeBodyOverlay();
       const lightbox = document.getElementById("lightbox");
       const wasOpen = lightbox.style.display === "flex";
       lightbox.style.display = "none";
@@ -441,13 +445,9 @@
       updateReserveLink();
     }
     function updateLightboxImage() {
-      showingBody = false;
+      closeBodyOverlay();
       document.getElementById("lightbox-img").src = `images/desenho${imagensOrdenadas[currentIndex]}.jpg`;
-      updateBodyButton();
-      if (desenhosComCorpo[imagensOrdenadas[currentIndex]]) {
-        const corpo = new Image();
-        corpo.src = `images/corpo/desenho${imagensOrdenadas[currentIndex]}.jpg`;
-      }
+      updateBodyThumb();
       document.getElementById("lightbox-counter").textContent = (currentIndex + 1) + " / " + imagensOrdenadas.length;
       // Preload the neighbours so swiping does not wait for a ~300 KB download.
       const prev = imagensOrdenadas[(currentIndex - 1 + imagensOrdenadas.length) % imagensOrdenadas.length];
@@ -668,7 +668,6 @@
       const btn  = document.getElementById("btn-agendar");
       if (elem) { elem.classList.remove("active"); elem.style.maxHeight = "0px"; }
       if (btn)  btn.setAttribute("aria-expanded", "false");
-      updateBodyButton(); // toggle label follows the new language
     }
 
     function toggleLanguage() {
